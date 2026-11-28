@@ -1,4 +1,4 @@
-# Redraws the README cards from your live GitHub data once a day,
+# Redraws the README cards and every skin in skins/ from live GitHub data once a day,
 # and whenever skin.json or the generator changes.
 name: Refresh README
 
@@ -31,7 +31,7 @@ jobs:
       - run: pip install "fonttools>=4.50" brotli
 
       - name: Render cards
-        run: python skin/build.py
+        run: python skin/build.py --gallery
         env:
           # Optional: add a README_TOKEN secret (classic PAT, read:user) to count private contributions.
           GITHUB_TOKEN: ${{ secrets.README_TOKEN || github.token }}
@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets
+          git add README.md assets skins
           git diff --cached --quiet && exit 0
           git commit -m "Refresh README cards"
           git push

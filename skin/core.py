@@ -32,6 +32,9 @@ FONT_FILES = {
     "gmono_md": ("geist-mono-latin-500-normal.woff2", "ui-monospace,Menlo,monospace"),
     "doto":     ("doto-latin-900-normal.woff2", "ui-monospace,monospace"),
     "pixel":    ("press-start-2p-latin-400-normal.woff2", "ui-monospace,monospace"),
+    "cond":     ("barlow-condensed-latin-500-normal.woff2", "'Arial Narrow',sans-serif"),
+    "cond_sb":  ("barlow-condensed-latin-600-normal.woff2", "'Arial Narrow',sans-serif"),
+    "smono":    ("space-mono-latin-400-normal.woff2", "ui-monospace,monospace"),
 }
 
 BASE_CSS = ("@keyframes gb-draw{to{stroke-dashoffset:0}}"

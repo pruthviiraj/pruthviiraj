@@ -5,6 +5,9 @@ import datetime as _dt
 import math
 import random
 
+from types import SimpleNamespace
+
+from content import gallery_line
 from core import (Svg, avatar, derive, display_name, esc, fit, fmt_k, icon, initials, line, rect,
                   smooth_path, truncate, tw, wrap, about_md, header_comment)
 
@@ -599,6 +602,8 @@ def build(d, c):
     if c.get("inventory"):
         md += [img("inventory", "Inventory"), ""]
     md += [img("footer", "Thanks for playing"), ""]
+    if c.get("gallery", True):
+        md += [gallery_line(SimpleNamespace(login=d["login"]), NAME), ""]
     if c.get("show_views"):
         md += [f'<p align="center"><img alt="Profile views" src="https://komarev.com/ghpvc/?username={d["login"]}'
                f'&label=PROFILE%20VIEWS&color=FFC24B&style=flat-square"></p>', ""]

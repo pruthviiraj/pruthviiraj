@@ -17,9 +17,16 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import core                                         # noqa: E402
-from designs import arcade, editorial, instrument, studio   # noqa: E402
+from content import GALLERY                                  # noqa: E402
+from designs import arcade, blueprint, console, editorial, instrument, report, studio   # noqa: E402
 
-DESIGNS = {m.NAME: m for m in (arcade, editorial, studio, instrument)}
+DESIGNS = {m.NAME: m for m in (arcade, console, report, blueprint, editorial, studio, instrument)}
+BLURBS = {
+    "arcade": "A game screen: the contribution grid is a level, a pixel ship collects every busy week.",
+    "console": "A psql session: every section is a query and its result set.",
+    "report": "A BI report page: KPI cards, weekly and weekday charts, a career Gantt chart, a skill matrix.",
+    "blueprint": "An engineering drawing: title block, parts list, revision history, inspection stamps.",
+}
 ROOT = core.SKIN.parent
 
 
@@ -44,6 +51,7 @@ def main():
     ap.add_argument("--save-data", help="save the fetched data to this file")
     ap.add_argument("--design", help="arcade, editorial, studio, instrument or all (default: skin.json)")
     ap.add_argument("--out", help="output folder (default: repo root)")
+    ap.add_argument("--gallery", action="store_true", help="also render every gallery skin into skins/<name>/")
     a = ap.parse_args()
 
     cfg = json.loads((ROOT / "skin.json").read_text(encoding="utf-8"))
@@ -61,7 +69,7 @@ def main():
     if a.save_data:
         pathlib.Path(a.save_data).write_text(json.dumps(d))
 
-    choice = a.design or cfg.get("design", "studio")
+    choice = a.design or cfg.get("design", "arcade")
     out = pathlib.Path(a.out).resolve() if a.out else ROOT
     if choice == "all":
         for name, mod in DESIGNS.items():
@@ -70,6 +78,32 @@ def main():
         write(DESIGNS[choice], d, cfg, out)
     else:
         sys.exit(f"Unknown design '{choice}'. Pick one of: {', '.join(DESIGNS)}")
+    if a.gallery:
+        gallery(d, cfg, out / "skins", choice)
+
+
+def gallery(d, cfg, out, current):
+    """Every gallery skin rendered with the same data, plus an index page."""
+    rows = ["# README skins", "",
+            "Same portfolio, same live data, different skins. The profile README uses "
+            f"**{dict(GALLERY).get(current, current)}**; switch it with `\"design\"` in `skin.json`. "
+            "Every skin is regenerated daily by the Refresh README workflow.", ""]
+    for key, label in GALLERY:
+        mod = DESIGNS[key]
+        write(mod, d, cfg, out / key)
+        adir = getattr(mod, "ASSET_DIR", "assets")
+        themed = (out / key / adir / "hero-dark.svg").exists()
+        if themed:
+            pic = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="./{key}/{adir}/hero-dark.svg">'
+                   f'<source media="(prefers-color-scheme: light)" srcset="./{key}/{adir}/hero-light.svg">'
+                   f'<img src="./{key}/{adir}/hero-dark.svg" alt="{label}" width="100%"></picture>')
+        else:
+            pic = f'<img src="./{key}/{adir}/{"game" if key == "arcade" else "hero"}.svg" alt="{label}" width="100%">'
+        tag = "  · *current*" if key == current else ""
+        rows += [f"## {label}{tag}", "", BLURBS.get(key, ""), "", f'<a href="./{key}">{pic}</a>', "",
+                 f"[Open the full {label} README →](./{key})  ·  set `\"design\": \"{key}\"`", ""]
+    (out / "README.md").write_text("\n".join(rows), encoding="utf-8")
+    print(f"  gallery     -> {out}/README.md")
 
 
 if __name__ == "__main__":

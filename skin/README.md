@@ -1,9 +1,12 @@
 # README engine · setup
 
-This repo's README is generated. Four designs share one live-data engine. Pick one with `"design"` in `skin.json`:
+This repo's README is generated. Seven designs share one live-data engine. `skins/` shows the four full-portfolio skins (Query Run, SQL Console, Report, Blueprint) rendered with the same data; `python skin/build.py --gallery` rebuilds them. Pick one with `"design"` in `skin.json`:
 
 | `design` | Look | Type |
 |---|---|---|
+| `console` | SQL Console: a psql session, each section a query and its result set. | Geist Mono |
+| `report` | Report: a BI report page with KPI cards, charts, a career Gantt chart and a skill matrix. | Inter |
+| `blueprint` | Blueprint: an engineering drawing with a title block, parts list, revision history and inspection stamps. | Barlow Condensed, Space Mono |
 | `arcade` | **Current.** "Query Run": the contribution grid as a game level, HUD, player card, missions, quest log, inventory. | Press Start 2P, Geist |
 | `editorial` | Magazine cover and typeset inside pages. Hairlines, no boxes. | Bodoni Moda, Inter |
 | `studio` | Product-launch page: spotlight hero, bento stats, 2-up project cards. | Geist, Geist Mono |
@@ -23,8 +26,8 @@ The first run replaces the sample cards with your avatar, contribution calendar,
 | Field | What it does |
 |---|---|
 | `design` | `arcade`, `editorial`, `studio` or `instrument`. |
-| `missions`, `quests`, `inventory`, `powerups`, `player`, `hud` | Arcade only: featured projects, now-playing list, grouped toolkit, the six chips on the game card, the player card and the four HUD tiles (`score`, `streak`, `best`, `active`, `repos`, `stars`, `followers`). |
-| `campaign`, `achievements`, `achievements_next` | Arcade only: career stages (newest first; `status` cleared / in progress), certification badges (each links to its credential), and the next one in the queue. Inventory items take an optional `level`: `advanced`, `intermediate` or `learning`. |
+| `missions`, `quests`, `inventory`, `powerups`, `player`, `hud` | Full-portfolio skins (`powerups` and `hud` are Arcade only): featured projects, now-playing list, grouped toolkit, the six chips on the game card, the player card and the four HUD tiles (`score`, `streak`, `best`, `active`, `repos`, `stars`, `followers`). |
+| `campaign`, `achievements`, `achievements_next` | Full-portfolio skins: career stages (newest first; `status` cleared / in progress; `start`/`end` as `YYYY-MM` for the Report Gantt chart), certification badges (each links to its credential), and the next one in the queue. Inventory items take an optional `level`: `advanced`, `intermediate` or `learning`. |
 | `username` | Leave blank in Actions (it uses the repo owner). Set it to build locally. |
 | `display_name` | Overrides your GitHub name. Blank = GitHub name. |
 | `role`, `focus` | e.g. `Data Engineer`, `Analytics & BI`. |

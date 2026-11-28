@@ -38,4 +38,6 @@ I work in **SQL, Python, Power BI and Excel (Power Query, Power Pivot, DAX)**, a
 
 <img src="./assets/cards/footer.svg" alt="Thanks for playing" width="100%">
 
+<p align="center"><sub>README skins: <b>Query Run</b> · <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/console">SQL Console</a> · <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/report">Report</a> · <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/blueprint">Blueprint</a></sub></p>
+
 <p align="center"><img alt="Profile views" src="https://komarev.com/ghpvc/?username=pruthviiraj&label=PROFILE%20VIEWS&color=FFC24B&style=flat-square"></p>

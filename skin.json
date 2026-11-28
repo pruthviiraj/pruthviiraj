@@ -171,7 +171,9 @@
       "org": "7-month program · exp. Nov 2026",
       "status": "in progress",
       "pixel": "book",
-      "note": "SQL pipelines, ETL, dbt, Airflow, cloud storage and data modeling, to go deeper on how the data behind a report gets built."
+      "note": "SQL pipelines, ETL, dbt, Airflow, cloud storage and data modeling, to go deeper on how the data behind a report gets built.",
+      "start": "2026-05",
+      "end": "2026-11"
     },
     {
       "when": "2025–26",
@@ -179,7 +181,9 @@
       "org": "Village Book Builders · volunteer",
       "status": "cleared",
       "pixel": "chart",
-      "note": "Built a Looker Studio dashboard for real-time program visibility and automated the weekly report cycle with AI-assisted Google Apps Script."
+      "note": "Built a Looker Studio dashboard for real-time program visibility and automated the weekly report cycle with AI-assisted Google Apps Script.",
+      "start": "2025-09",
+      "end": "2026-03"
     },
     {
       "when": "2023–24",
@@ -187,7 +191,9 @@
       "org": "Pace University",
       "status": "cleared",
       "pixel": "cap",
-      "note": "GPA 3.79. Machine learning, statistical modeling, big data analytics, data mining and scalable databases."
+      "note": "GPA 3.79. Machine learning, statistical modeling, big data analytics, data mining and scalable databases.",
+      "start": "2023-01",
+      "end": "2024-12"
     },
     {
       "when": "2021–22",
@@ -195,7 +201,9 @@
       "org": "Amazon",
       "status": "cleared",
       "pixel": "brief",
-      "note": "80–90 HR cases a day in Salesforce; Excel tracking that helped cut escalations ~20%; QuickSight monitoring toward 99% SLA compliance."
+      "note": "80–90 HR cases a day in Salesforce; Excel tracking that helped cut escalations ~20%; QuickSight monitoring toward 99% SLA compliance.",
+      "start": "2021-10",
+      "end": "2022-07"
     },
     {
       "when": "2019–21",
@@ -203,7 +211,9 @@
       "org": "Accenture",
       "status": "cleared",
       "pixel": "brief",
-      "note": "98%+ accuracy verifying identity records with SQL lookups; promoted to quality auditor; trained 20+ associates on the team's Excel reporting standard."
+      "note": "98%+ accuracy verifying identity records with SQL lookups; promoted to quality auditor; trained 20+ associates on the team's Excel reporting standard.",
+      "start": "2019-10",
+      "end": "2021-10"
     },
     {
       "when": "2015–19",
@@ -211,7 +221,9 @@
       "org": "MLR Institute of Technology",
       "status": "cleared",
       "pixel": "cap",
-      "note": "Systems thinking, quantitative analysis and technical communication."
+      "note": "Systems thinking, quantitative analysis and technical communication.",
+      "start": "2015-08",
+      "end": "2019-09"
     }
   ],
   "achievements": [
