@@ -59,8 +59,73 @@ PRESETS = {
                   "edge_light": ["#0891B2", "#7C3AED", "#DC2626"], "glow_card": 0.10, "metal": True},
     },
 }
-CSS = (PULSE_CSS + "@keyframes drift{from{transform:translate(0,0)}to{transform:translate(46px,18px)}}"
-       ".drift{animation:drift 22s ease-in-out infinite alternate}")
+CSS = (PULSE_CSS +
+       "@keyframes drift{from{transform:translate(0,0)}to{transform:translate(46px,18px)}}"
+       ".drift{animation:drift 22s ease-in-out infinite alternate}"
+       "@keyframes breathe{from{opacity:.55}to{opacity:1}}"
+       ".breathe{animation:breathe 7s ease-in-out infinite alternate}"
+       "@keyframes roll{from{transform:translateY(0)}}"
+       "@keyframes rise{from{opacity:0;transform:translateY(10px)}}"
+       "@keyframes flowl{to{transform:translateX(-1200px)}}@keyframes flowr{from{transform:translateX(-1200px)}}"
+       "@keyframes sheen{0%{transform:translateX(0)}22%,100%{transform:translateX(var(--d))}}"
+       "@keyframes nudge{0%,70%,100%{transform:translate(0,0)}80%{transform:translate(2px,-2px)}}"
+       "@keyframes slide{from{transform:translateX(-140px)}to{transform:translateX(140px)}}"
+       "@keyframes trace{from{stroke-dashoffset:var(--L)}}")
+
+
+def odometer(s, key, text, x, y, size, fill, delay=0.2, step=0.07, ident="o"):
+    """Draw a number whose digits roll up from 0 to their value once. The resting state (no animation)
+    is the final number; non-digits stay still. Returns the end x."""
+    lh = size * 1.2
+    total = sum(tw(key, ch, size) for ch in text)
+    s.defs.append(f'<clipPath id="od-{ident}"><rect x="{x - 4:.1f}" y="{y - size * 0.86:.1f}" width="{total + 8:.1f}" '
+                  f'height="{size * 1.08:.1f}"/></clipPath>')
+    parts, xx, k = [], x, 0
+    for ch in text:
+        w = tw(key, ch, size)
+        if ch.isdigit():
+            d = int(ch)
+            strip = "".join(s.t(key, str(n), xx + w / 2, y + n * lh, size, fill, anchor="middle") for n in range(d + 1))
+            if d:
+                parts.append(f'<g transform="translate(0 {-d * lh:.1f})" style="animation:roll 1.5s '
+                             f'{delay + k * step:.2f}s cubic-bezier(.2,.75,.15,1) backwards">{strip}</g>')
+            else:
+                parts.append(strip)
+            k += 1
+        else:
+            parts.append(s.t(key, ch, xx, y, size, fill))
+        xx += w
+    s.add(f'<g clip-path="url(#od-{ident})">{"".join(parts)}</g>')
+    return xx
+
+
+def sheen(s, ident, x, y, w, h, color="#FFFFFF", alpha=0.35, every=7.0, delay=0.0, band=220, clip=None):
+    """A soft band of light that glides across (x, y, w, h) every few seconds."""
+    s.defs.append(f'<linearGradient id="sh-{ident}" x1="0" x2="1"><stop offset="0" stop-color="{color}" stop-opacity="0"/>'
+                  f'<stop offset=".5" stop-color="{color}" stop-opacity="{alpha}"/><stop offset="1" stop-color="{color}" '
+                  f'stop-opacity="0"/></linearGradient>')
+    cp = clip or f"shc-{ident}"
+    if not clip:
+        s.defs.append(f'<clipPath id="{cp}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{min(h / 2, 24)}"/></clipPath>')
+    s.add(f'<g clip-path="url(#{cp})"><rect x="{x - band - 20:.0f}" y="{y}" width="{band}" height="{h}" '
+          f'fill="url(#sh-{ident})" transform="skewX(-18)" style="--d:{w + band * 2 + 80:.0f}px;'
+          f'animation:sheen {every}s {delay}s ease-in-out infinite"/></g>')
+
+
+def waves(s, t, w, h, ident):
+    """Flowing data lines: long smooth waves drifting in opposite directions, looping seamlessly."""
+    import math
+    out = []
+    specs = [(0.58, 26, 600, 0.0, "flowl", 38, t["accents"][0]), (0.66, 18, 400, 1.3, "flowr", 52, t["accents"][1]),
+             (0.74, 12, 300, 2.1, "flowl", 70, t["accents"][2])]
+    a = 0.16 if t["bg"] < "#8" else 0.13
+    for k, (fy, amp, period, ph, anim, dur, col) in enumerate(specs):
+        pts = []
+        for xx in range(0, 2 * w + 1, 20):
+            pts.append(f"{xx},{h * fy + amp * math.sin(2 * math.pi * xx / period + ph):.1f}")
+        out.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{col}" stroke-width="1.3" '
+                   f'stroke-opacity="{a}" style="animation:{anim} {dur}s linear infinite"/>')
+    s.add(f'<g clip-path="url(#cl-{ident})">{"".join(out)}</g>')
 
 
 def surface(s, t, w, h, rx=24, glows=None, grain=False, ident="c", edge_light=False):
@@ -77,7 +142,7 @@ def surface(s, t, w, h, rx=24, glows=None, grain=False, ident="c", edge_light=Fa
                       f'r="{w * fr:.0f}"><stop offset="0" stop-color="{col}" stop-opacity="{a}"/><stop offset="1" '
                       f'stop-color="{col}" stop-opacity="0"/></radialGradient>')
         gl.append(f'<rect x="-60" y="-60" width="{w + 120}" height="{h + 120}" fill="url(#{gid})"/>')
-    body.append(f'<g class="drift">{"".join(gl)}</g>' if ident == "hero" else "".join(gl))
+    body.append(f'<g class="drift">{"".join(gl)}</g>' if ident == "hero" else f'<g class="breathe">{"".join(gl)}</g>')
     if grain:
         g, ga = t["grain"]
         s.defs.append(f'<filter id="gr-{ident}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" '
@@ -92,7 +157,8 @@ def surface(s, t, w, h, rx=24, glows=None, grain=False, ident="c", edge_light=Fa
                       f'<stop offset=".3" stop-color="{cs[0]}"/><stop offset=".55" stop-color="{cs[1]}"/>'
                       f'<stop offset=".8" stop-color="{cs[2]}"/><stop offset="1" stop-color="{cs[2]}" stop-opacity="0"/>'
                       f'</linearGradient>')
-        s.add(f'<rect x="{w * 0.12:.0f}" y="0" width="{w * 0.76:.0f}" height="1.6" fill="url(#el-{ident})"/>')
+        s.add(f'<rect x="{w * 0.12:.0f}" y="0" width="{w * 0.76:.0f}" height="1.6" fill="url(#el-{ident})" '
+              f'style="animation:slide 9s ease-in-out infinite alternate"/>')
 
 
 def glass(s, t, x, y, w, h, rx, ident):
@@ -124,6 +190,7 @@ def hero(m, P, t):
     H = 520
     s = Svg(W, H, f"{m.name}, {m.cls}", m.tagline)
     surface(s, t, W, H, 28, grain=True, ident="hero", edge_light=True)
+    waves(s, t, W, H, "hero")
     df, dtr = P["display"], P["dtrack"]
     if m.status:
         cw = tw("geist_md", m.status, 14) + 46
@@ -146,6 +213,10 @@ def hero(m, P, t):
     x0 = 282
     ns = fit(df, m.name, 76 if df == "serif" else 70, W - 64 - x0, dtr)
     s.add(s.t(df, m.name, x0 - 3, 222, ns, name_fill(s, t, "hero"), tracking=dtr * ns))
+    s.defs.append(f'<clipPath id="nmc">{s.t(df, m.name, x0 - 3, 222, ns, "#fff", tracking=dtr * ns)}</clipPath>')
+    nw = tw(df, m.name, ns, dtr * ns)
+    sheen(s, "name", x0 - 3, 222 - ns, nw + 6, ns * 1.25, "#FFFFFF", 0.55 if t["bg"] < "#8" else 0.7, every=7.5,
+          delay=1.2, band=160, clip="nmc")
     s.add(s.t("geist_md", m.cls, x0, 262, 20, t["t2"], tracking=-0.2))
     y = 300
     for ln in wrap("geist", m.tagline, 17.5, 780, 2):
@@ -171,14 +242,20 @@ def hero(m, P, t):
         if i:
             s.add(line(64 + i * colw, dy + 30, 64 + i * colw, dy + 86, t["line"]))
         vs = 38 if df == "serif" else 34
-        s.add(s.t(df, val, sx - 1, dy + 60, vs, t["t1"], tracking=dtr * vs))
+        end = odometer(s, df, val, sx - 1, dy + 60, vs, t["t1"], delay=0.35 + i * 0.18, ident=f"st{i}")
         s.add(s.t("geist", lab, sx, dy + 86, 13.5, t["t3"]))
         if i == 0 and len(m.weekly) > 1:
-            vx = sx + tw(df, val, vs, dtr * vs) + 18
+            vx = end + 18
             pts = [(vx + 120 * k / (len(m.weekly) - 1), dy + 58 - 24 * v / (max(m.weekly) or 1))
                    for k, v in enumerate(m.weekly)]
-            s.add(f'<path d="{smooth_path(pts, floor=dy + 58)}" fill="none" stroke="{t["accents"][0]}" '
-                  f'stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>')
+            path = smooth_path(pts, floor=dy + 58)
+            plen = sum(((pts[k + 1][0] - pts[k][0]) ** 2 + (pts[k + 1][1] - pts[k][1]) ** 2) ** 0.5
+                       for k in range(len(pts) - 1)) * 1.1
+            s.add(f'<path d="{path}" fill="none" stroke="{t["accents"][0]}" stroke-width="1.6" stroke-linecap="round" '
+                  f'opacity="0.9" style="stroke-dasharray:{plen:.0f};--L:{plen:.0f};animation:trace 2.2s .5s ease-out backwards"/>')
+            s.add(f'<circle r="3.2" fill="{t["accents"][0]}" opacity="0.95"><animateMotion dur="6s" begin="2.7s" '
+                  f'repeatCount="indefinite" path="{path}"/><animate attributeName="opacity" values="0;1;1;0" '
+                  f'keyTimes="0;0.1;0.9;1" dur="6s" begin="2.7s" repeatCount="indefinite"/></circle>')
     return s.render()
 
 
@@ -192,6 +269,8 @@ def button(item, primary, t):
                   f'stop-opacity="{a0 * 1.4:.2f}"/><stop offset="1" stop-color="{c1}" stop-opacity="{a1}"/></linearGradient>')
     if primary:
         s.add(rect(0, 0, w, H, H / 2, t["btn"][0]))
+        sheen(s, "btn", 0, 0, w, H, t["btn"][1] if t["bg"] >= "#8" else "#FFFFFF", 0.22 if t["bg"] >= "#8" else 0.45,
+              every=6.5, delay=2.0, band=70)
         fg, ic = t["btn"][1], t["btn"][1]
     else:
         col, a = t["panel"]
@@ -230,14 +309,14 @@ def project(mi, i, P, t, side):
     df, dtr = P["display"], P["dtrack"]
     s.add(s.t("geist_md", mi.get("category", ""), 32, 50, 14, t["t3"]))
     s.add(f'<circle cx="{cw - 46}" cy="44" r="17" fill="none" stroke="url(#eg-p{i})" stroke-width="1.3"/>')
-    s.add(arrow(cw - 46, 44, 10, t["t2"], 1.6))
+    s.add(f'<g style="animation:nudge 3.6s {0.4 * i:.1f}s ease-in-out infinite">{arrow(cw - 46, 44, 10, t["t2"], 1.6)}</g>')
     metric = mi.get("metric") or ""
     ms = 80 if wide else 62
     if df == "serif":
         ms += 8
     ms = fit(df, metric, ms, cw - 64, dtr)
     my = 150 if wide else 142
-    s.add(s.t(df, metric, 30, my, ms, metric_fill(s, t, acc, f"p{i}"), tracking=dtr * ms))
+    odometer(s, df, metric, 30, my, ms, metric_fill(s, t, acc, f"p{i}"), delay=0.3 + 0.15 * i, ident=f"p{i}")
     lab = mi.get("metric_label", "")
     s.add(s.t("geist", truncate("geist", lab, 16, cw - 64), 32, my + 34, 16, t["t2"]))
     reserve = (tw("geist_md", "In progress", 12.5) + 40) if mi.get("status") == "in progress" else (
@@ -270,6 +349,7 @@ def experience(m, P, t):
               tracking=P["dtrack"] * 26))
     for r, st in enumerate(stages):
         y = 96 + rh * r
+        s.add(f'<g style="animation:rise .8s {0.15 + 0.09 * r:.2f}s cubic-bezier(.2,.7,.2,1) backwards">')
         s.add(line(40, y, W - 40, y, t["line"]))
         s.add(s.t("gmono", st["when"], 40, y + 36, 13.5, t["t3"]))
         s.add(s.t("geist_sb", st["title"], 230, y + 36, 17, t["t1"], tracking=-0.2))
@@ -277,6 +357,7 @@ def experience(m, P, t):
         if st["status"] == "in progress":
             s.add(pulse(W - 52, y + 30, 4, t["dot"], 2.8))
             s.add(s.t("geist_md", "In progress", W - 66, y + 35, 13.5, t["t2"], anchor="end"))
+        s.add("</g>")
     return s.render()
 
 
@@ -300,11 +381,16 @@ def toolkit(m, P, t):
     colw = (W - 80) / n
     for gi, g in enumerate(groups):
         x = 40 + gi * colw
+        if gi:
+            s.add("</g>")
+        s.add(f'<g style="animation:rise .8s {0.15 + 0.12 * gi:.2f}s cubic-bezier(.2,.7,.2,1) backwards">')
         s.add(s.t("geist_md", g["group"], x, 104, 13.5, t["t3"]))
         for j, it in enumerate(sorted(g["items"], key=lambda it: -it["lvl"])):
             col = {3: t["t1"], 2: t["t2"], 1: t["t3"]}.get(it["lvl"], t["t2"])
             font = "geist_md" if it["lvl"] == 3 else "geist"
             s.add(s.t(font, truncate(font, it["name"], 16, colw - 24), x, 140 + j * lh, 16, col))
+    if groups:
+        s.add("</g>")
     y = 140 + rows * lh + 6
     for g in extra:
         s.add(line(40, y - 4, W - 40, y - 4, t["line"]))
@@ -323,6 +409,8 @@ def cert(a, i, n, P, t):
     s = Svg(CW, H + 12, f'{a["title"]}, {a["issuer"]}, {a["date"]}')
     s.add(f'<g transform="translate({left} 0)">')
     surface(s, t, w, H, 20, glows=[(t["accents"][(i + 1) % 5], t["glow_card"] * 0.6, 1.0, -0.2, 0.7)], ident=f"c{i}")
+    sheen(s, f"c{i}", 0, 0, w, H, "#FFFFFF", 0.10 if t["bg"] < "#8" else 0.45, every=9.0, delay=1.5 + 1.2 * i,
+          band=150, clip=f"cl-c{i}")
     s.add(s.t("geist", a["issuer"], 26, 40, 13.5, t["t3"]))
     for j, ln in enumerate(wrap("geist_sb", a["title"], 17, w - 52, 2)):
         s.add(s.t("geist_sb", ln, 26, 74 + j * 23, 17, t["t1"], tracking=-0.2))

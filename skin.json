@@ -5,7 +5,7 @@
   "role": "Data Analyst",
   "focus": "Analytics Engineering",
   "tagline": "I've spent years on the inside of data workflows. Now I build the reporting and pipelines that make them actually reliable.",
-  "status": "Open to work",
+  "status": "Open to Data Analyst & Analytics Engineer roles",
   "avatar_style": "auto",
   "game_title": "QUERY RUN",
   "game_caption": "the ship flies my real contribution grid and collects every busy day",
@@ -48,7 +48,7 @@
     }
   ],
   "player": {
-    "class": "Data Analyst · Analytics Engineering",
+    "class": "Data Analyst",
     "tagline": "I've spent years on the inside of data workflows. Now I build the reporting and pipelines that make them actually reliable.",
     "attributes": [
       [
