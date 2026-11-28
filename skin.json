@@ -524,7 +524,7 @@
   "footer": "Open to data analyst, analytics engineer and data engineer roles. Available now.",
   "show_views": true,
   "now": "Data Engineering bootcamp · dbt and Airflow · wrapping up Nov 2026",
-  "about_short": "My path's a bit unusual. I started in aeronautical engineering, spent a few years in operations at **Amazon** and **Accenture**, then did my **M.S. in Data Science** at Pace (3.79 GPA). Ops is where I learned where data breaks and why reports lie.\n\nNow I build the reporting and pipelines that make data workflows actually reliable: **SQL, Python, Power BI and Excel** day to day, and **dbt, Snowflake and Airflow** on the pipeline side. Open to **Data Analyst**, **Analytics Engineer**, **Data Engineer**, **BI Analyst**, **Business Analyst** and **Operations Analyst** roles. Available now.",
+  "about_short": "My path's a bit unusual. I started in aeronautical engineering, spent a few years in operations at **Amazon** and **Accenture**, then did my **M.S. in Data Science** at Pace with a ==3.79 GPA==. Ops is where I learned where data breaks and why reports lie.\n\nNow I build the reporting and pipelines that make data workflows actually reliable: **SQL, Python, Power BI and Excel** day to day, and **dbt, Snowflake and Airflow** on the pipeline side. Open to **Data Analyst**, **Analytics Engineer**, **Data Engineer**, **BI Analyst**, **Business Analyst** and **Operations Analyst** roles. Available now.",
   "roles": [
     "Data Analyst",
     "Analytics Engineer",
@@ -582,28 +582,6 @@
         "AWS S3",
         "Databricks"
       ]
-    }
-  ],
-  "impact": [
-    {
-      "value": "98%+",
-      "label": "accuracy on identity-verification QA",
-      "source": "Accenture"
-    },
-    {
-      "value": "~20%",
-      "label": "fewer escalations from my Excel case tracking",
-      "source": "Amazon"
-    },
-    {
-      "value": "20+",
-      "label": "associates trained on our reporting standard",
-      "source": "Accenture"
-    },
-    {
-      "value": "3.79",
-      "label": "GPA, M.S. in Data Science",
-      "source": "Pace University"
     }
   ],
   "core_stack": [
