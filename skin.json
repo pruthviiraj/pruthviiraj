@@ -5,7 +5,7 @@
   "role": "Data Analyst",
   "focus": "Analytics Engineering",
   "tagline": "If a number doesn't add up, I want to know why before anyone else does.",
-  "status": "Open to analyst & analytics engineering roles",
+  "status": "Open to data analyst, analytics engineer and data engineer roles",
   "avatar_style": "auto",
   "game_title": "QUERY RUN",
   "game_caption": "the ship flies my real contribution grid and collects every busy day",
@@ -48,7 +48,7 @@
     }
   ],
   "player": {
-    "class": "Data Analyst",
+    "class": "Data Analyst · Analytics Engineer",
     "tagline": "If a number doesn't add up, I want to know why before anyone else does.",
     "attributes": [
       [
@@ -521,16 +521,17 @@
       ]
     }
   ],
-  "footer": "Open to analyst and analytics engineering roles. Available now.",
+  "footer": "Open to data analyst, analytics engineer and data engineer roles. Available now.",
   "show_views": true,
   "now": "Data Engineering bootcamp · dbt and Airflow · wrapping up Nov 2026",
-  "about_short": "My path's a bit unusual. I started in aeronautical engineering, spent a few years in operations at **Amazon** and **Accenture**, then did my **M.S. in Data Science** at Pace (3.79 GPA). Ops is where I learned where data breaks and why reports lie.\n\nNow I build the reporting and pipelines that make data workflows actually reliable: **SQL, Python, Power BI and Excel** day to day, and **dbt, Snowflake and Airflow** on the pipeline side. Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles. Available now.",
+  "about_short": "My path's a bit unusual. I started in aeronautical engineering, spent a few years in operations at **Amazon** and **Accenture**, then did my **M.S. in Data Science** at Pace (3.79 GPA). Ops is where I learned where data breaks and why reports lie.\n\nNow I build the reporting and pipelines that make data workflows actually reliable: **SQL, Python, Power BI and Excel** day to day, and **dbt, Snowflake and Airflow** on the pipeline side. Open to **Data Analyst**, **Analytics Engineer**, **Data Engineer**, **BI Analyst**, **Business Analyst** and **Operations Analyst** roles. Available now.",
   "roles": [
     "Data Analyst",
+    "Analytics Engineer",
+    "Data Engineer",
     "BI Analyst",
     "Business Analyst",
-    "Operations Analyst",
-    "Analytics Engineer"
+    "Operations Analyst"
   ],
   "radar": [
     {

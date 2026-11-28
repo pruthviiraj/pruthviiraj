@@ -59,6 +59,7 @@ def main():
     cfg = json.loads((ROOT / "skin.json").read_text(encoding="utf-8"))
     if a.sample or a.offline:
         d = core.sample(cfg)
+        d["offline"] = a.offline
     elif a.data:
         d = json.loads(pathlib.Path(a.data).read_text())
     else:
