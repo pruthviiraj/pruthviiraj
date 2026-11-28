@@ -2,6 +2,8 @@
 mono caps, big bold numbers, outlined tool chips. Every number comes from skin.json except the flat
 activity heatmap in the hero, which a live build (the daily workflow) draws from the contribution calendar.
 Six blocks: hero (core stack, live heatmap, career scoreboard), toolkit, projects, career, certifications, footer."""
+import re
+
 from content import model
 from core import PULSE_CSS, Svg, arrow, esc, fit, header_comment, icon, line, pulse, rect, truncate, tw, wrap, about_md
 from designs.minimal import glyph, odometer, tool, tuned
@@ -175,6 +177,107 @@ def button(item, primary):
     else:
         s.add(rect(20, H / 2 - 9, 13, 17, 2.5, "none", col, 1.6))
     s.add(s.t("geist_sb", item["label"], 46, H / 2 + 5.4, fs, C["t1"]))
+    return s.render()
+
+
+# ------------------------------------------------------------------ about
+
+def runs_of(md):
+    """'plain **bold**, plain' -> [(word, bold, glued_to_previous), ...]"""
+    out, prev_ws = [], True
+    for k, part in enumerate(re.split(r"\*\*", md)):
+        if not part:
+            continue
+        words = part.split()
+        for j, w in enumerate(words):
+            glued = j == 0 and bool(out) and not (part[0].isspace() or prev_ws)
+            out.append((w, k % 2 == 1, glued))
+        prev_ws = part[-1].isspace()
+    return out
+
+
+def rich(s, words, x, y, size, max_w, lh, delay):
+    """Word-wrapped paragraph; bold words are brighter and a touch heavier. Each line is a single
+    <text> with tspans, so the browser does the spacing. Returns the next baseline."""
+    sp = tw("geist", " ", size)
+    lines, cur, cw = [], [], 0.0
+    for w, b, glued in words:
+        ww = tw("geist_md" if b else "geist", w, size)
+        gap = 0 if (glued or not cur) else sp
+        if cur and not glued and cw + gap + ww > max_w:
+            lines.append(cur)
+            cur, cw, gap = [], 0.0, 0
+        cur.append((w, b, glued))
+        cw += gap + ww
+    if cur:
+        lines.append(cur)
+    for j, ln in enumerate(lines):
+        spans, run, run_b = [], "", None
+        for i, (w, b, glued) in enumerate(ln):
+            piece = ("" if (i == 0 or glued) else " ") + w
+            if run_b is None or b == run_b:
+                run, run_b = run + piece, b
+            else:
+                spans.append((run, run_b))
+                run, run_b = piece, b
+        spans.append((run, run_b))
+        body = ""
+        for text, b in spans:
+            key = "geist_md" if b else "geist"
+            s.used.setdefault(key, set()).update(text)
+            body += (f'<tspan class="f-{key}" fill="{C["t1"] if b else C["t2"]}">{esc(text)}</tspan>')
+        s.add(f'<g style="animation:rise .6s {delay + j * 0.08:.2f}s ease-out backwards">'
+              f'<text x="{x}" y="{y + j * lh:.1f}" font-size="{size}" xml:space="preserve">{body}</text></g>')
+    return y + len(lines) * lh
+
+
+def pill(s, text, x, y, h=34, size=13.5, delay=None, col=None):
+    col = col or C["cyan"]
+    w = tw("geist_md", text, size) + 34
+    st = (f' style="transform-origin:{x + w / 2:.0f}px {y + h / 2:.0f}px;transform-box:view-box;'
+          f'animation:pop .5s {delay:.2f}s cubic-bezier(.2,.9,.3,1.2) backwards"') if delay is not None else ""
+    s.add(f'<g{st}>{rect(x, y, w, h, h / 2, col, extra=" fill-opacity=" + Q + ".07" + Q)}'
+          f'{rect(x + 0.6, y + 0.6, w - 1.2, h - 1.2, h / 2, "none", col, 1.2, " stroke-opacity=" + Q + ".45" + Q)}'
+          f'<circle cx="{x + 15:.1f}" cy="{y + h / 2:.1f}" r="2.6" fill="{col}"/>'
+          f'{s.t("geist_md", text, x + 25, y + h / 2 + size * 0.36, size, C["t1"])}</g>')
+    return w
+
+
+def about_paragraphs(c):
+    """The about text without its closing 'Open to ... roles. Available now.' line, which the card
+    shows as role pills instead."""
+    text = c.get("about_short") or ""
+    paras = [p.strip() for p in text.split("\n\n") if p.strip()]
+    return [re.sub(r"\s*Open to .*$", "", p, flags=re.S) for p in paras]
+
+
+def about(m):
+    paras = about_paragraphs(m.c)
+    roles = m.c.get("roles") or []
+    size, lh, maxw = 17, 28, W - 80
+    # measure first, then draw (heights depend on wrapping)
+    probe = Svg(W, 10, "")
+    y = 104
+    for p in paras:
+        y = rich(probe, runs_of(p), 40, y, size, maxw, lh, 0) + 14
+    rows_y = y + 22
+    H = rows_y + 34 + 40
+    plain = " ".join(re.sub(r"\*\*", "", p) for p in paras)
+    s = Svg(W, H, "About", plain + (" Open to " + ", ".join(roles) + " roles. Available now." if roles else ""))
+    card(s, W, H)
+    eyebrow(s, 40, 56, "About")
+    right = "available now"
+    eyebrow(s, W - 40, 56, right, C["green"], anchor="end")
+    s.add(pulse(W - 40 - tw("gmono_md", right.upper(), 13.5, CAPS) - 16, 51, 4, C["green"], 2.6))
+    y = 104
+    for i, p in enumerate(paras):
+        y = rich(s, runs_of(p), 40, y, size, maxw, lh, 0.15 + i * 0.2) + 14
+    if roles:
+        s.add(line(40, rows_y - 22, W - 40, rows_y - 22, C["border"]))
+        eyebrow(s, 40, rows_y + 22, "open to", C["t3"], size=11.5)
+        x = 40 + tw("gmono_md", "OPEN TO", 11.5, CAPS) + 22
+        for k, r in enumerate(roles):
+            x += pill(s, r, x, rows_y, delay=0.5 + k * 0.06) + 10
     return s.render()
 
 
@@ -391,8 +494,8 @@ def footer(m):
 def build(d, c):
     m = model(d, c)
     live = not d.get("offline")          # --offline renders from skin.json alone, so no heatmap
-    cards = {"hero": hero(m, live), "toolkit": toolkit(m), "missions": missions_head(m), "career": career(m),
-             "footer": footer(m)}
+    cards = {"hero": hero(m, live), "about": about(m), "toolkit": toolkit(m), "missions": missions_head(m),
+             "career": career(m), "footer": footer(m)}
     for i, mi in enumerate(m.missions, 1):
         cards[f"mission-{i}"] = mission(mi, i)
     for i, a in enumerate(m.achievements, 1):
@@ -414,7 +517,8 @@ def build(d, c):
     buttons = ['<p align="center">', "  " + "&nbsp;\n  ".join(
         f'<a href="{esc(it["url"])}">{img(f"btn-{i}", it["label"], h)}</a>' for i, it in enumerate(m.contact)), "</p>", ""]
     md += buttons
-    md += [c.get("about_short") or about_md(c), "", img("toolkit", "Toolkit"), "", img("missions", "Featured work"), ""]
+    about_alt = " ".join(re.sub(r"\*\*", "", p) for p in about_paragraphs(c))
+    md += [img("about", about_alt), "", img("toolkit", "Toolkit"), "", img("missions", "Featured work"), ""]
     md += [f'<a href="{esc(mi["url"])}">{img(f"mission-{i}", mi["title"])}</a>' for i, mi in enumerate(m.missions, 1)]
     md += ["", img("career", "Career"), ""]
     if m.achievements:
