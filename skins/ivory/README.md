@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/pruthvirajpudi/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/btn-0-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/btn-0-light.svg"><img alt="LinkedIn" src="./assets/cards/btn-0-dark.svg" height="40"></picture></a>&nbsp;
-  <a href="https://pruthvirajpudi.notion.site/pruthvi-raj-pudi"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/btn-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/btn-1-light.svg"><img alt="Portfolio" src="./assets/cards/btn-1-dark.svg" height="40"></picture></a>&nbsp;
+  <a href="https://pruthvirajpudi.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/btn-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/btn-1-light.svg"><img alt="Portfolio" src="./assets/cards/btn-1-dark.svg" height="40"></picture></a>&nbsp;
   <a href="mailto:pruthvirajpudi@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/btn-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/btn-2-light.svg"><img alt="Email" src="./assets/cards/btn-2-dark.svg" height="40"></picture></a>&nbsp;
   <a href="https://drive.google.com/file/d/1ddtBSydSnBSY5J0S1imE7lCA2Pk70Cj4/view?usp=sharing"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/btn-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/btn-3-light.svg"><img alt="Resume" src="./assets/cards/btn-3-dark.svg" height="40"></picture></a>
 </p>
@@ -28,4 +28,4 @@ Now I build the reporting and pipelines that make data workflows actually reliab
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/footer-light.svg"><img alt="Footer" src="./assets/cards/footer-dark.svg" width="100%"></picture>
 
-<p align="center"><sub>README skins: <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/midnight">Midnight</a> · <b>Ivory</b> · <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/obsidian">Obsidian</a> · <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/arcade">Query Run</a></sub></p>
+<p align="center"><sub>README skins: <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/showcase">Showcase</a> · <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/midnight">Midnight</a> · <b>Ivory</b> · <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/obsidian">Obsidian</a> · <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/arcade">Query Run</a></sub></p>
