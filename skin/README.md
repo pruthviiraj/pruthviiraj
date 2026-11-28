@@ -2,17 +2,19 @@
 
 This repo's `README.md` is generated from `skin.json` by `skin/build.py`. The design is **Showcase**.
 
-Two ways to build it:
+Two ways it gets built:
 
-- **Offline (what's committed now):** `python skin/build.py --offline` builds every card from `skin.json`
-  alone. No Actions, no token, no network.
-- **Live:** `python skin/build.py` with a `GITHUB_TOKEN` also reads the public contribution calendar and
-  adds the flat activity heatmap (contributions, active days, longest streak, busiest weekday). A daily
-  GitHub Actions workflow can run this for free on a public repo, once the account's billing lock is cleared.
+- **Daily, automatically:** `.github/workflows/readme-skin.yml` runs `python skin/build.py` once a day and
+  whenever `skin.json` or `skin/` changes on `main`. It's free on a public repo. It reads the public
+  contribution calendar and adds the flat activity heatmap (contributions, active days, longest streak,
+  busiest weekday). Every other number comes from `skin.json`. If a run fails, nothing is committed and
+  the README keeps its last good version.
+- **By hand, offline:** `python skin/build.py --offline` builds every card except the heatmap from
+  `skin.json` alone. No token, no network.
 
 ## Update it
 
-Edit `skin.json`, then:
+Edit `skin.json` and push to `main`; the workflow rebuilds the cards. Or by hand, offline:
 
 ```bash
 pip install fonttools brotli

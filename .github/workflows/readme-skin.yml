@@ -1,0 +1,47 @@
+# Redraws the README cards once a day from skin.json plus the public contribution calendar, which adds
+# the activity heatmap. Free on a public repo. If a run can't fetch the data, it fails without committing
+# and the README keeps its last good version.
+name: Refresh README
+
+on:
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["skin.json", "skin/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-skin
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install "fonttools>=4.50" brotli
+
+      - name: Render cards
+        run: python skin/build.py
+        env:
+          # Optional: add a README_TOKEN secret (classic PAT, read:user) to count private contributions.
+          GITHUB_TOKEN: ${{ secrets.README_TOKEN || github.token }}
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/cards
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh README cards"
+          git push
