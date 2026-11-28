@@ -582,5 +582,35 @@
         "Databricks"
       ]
     }
+  ],
+  "impact": [
+    {
+      "value": "98%+",
+      "label": "accuracy on identity-verification QA",
+      "source": "Accenture"
+    },
+    {
+      "value": "~20%",
+      "label": "fewer escalations from my Excel case tracking",
+      "source": "Amazon"
+    },
+    {
+      "value": "20+",
+      "label": "associates trained on our reporting standard",
+      "source": "Accenture"
+    },
+    {
+      "value": "3.79",
+      "label": "GPA, M.S. in Data Science",
+      "source": "Pace University"
+    }
+  ],
+  "core_stack": [
+    "SQL",
+    "Python",
+    "Power BI",
+    "Excel",
+    "Snowflake",
+    "dbt"
   ]
 }

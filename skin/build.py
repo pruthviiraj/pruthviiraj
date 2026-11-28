@@ -48,6 +48,7 @@ def write(module, d, cfg, out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", action="store_true", help="made-up data, no network")
+    ap.add_argument("--offline", action="store_true", help="no network; for skins that use only skin.json (showcase)")
     ap.add_argument("--data", help="render from JSON saved with --save-data")
     ap.add_argument("--save-data", help="save the fetched data to this file")
     ap.add_argument("--design", help="midnight, ivory, obsidian, arcade or all (default: skin.json)")
@@ -56,7 +57,7 @@ def main():
     a = ap.parse_args()
 
     cfg = json.loads((ROOT / "skin.json").read_text(encoding="utf-8"))
-    if a.sample:
+    if a.sample or a.offline:
         d = core.sample(cfg)
     elif a.data:
         d = json.loads(pathlib.Path(a.data).read_text())
