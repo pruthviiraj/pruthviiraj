@@ -12,11 +12,11 @@
   <a href="https://drive.google.com/file/d/1ddtBSydSnBSY5J0S1imE7lCA2Pk70Cj4/view?usp=sharing"><img src="./assets/cards/btn-3.svg" alt="Resume" height="42"></a>
 </p>
 
-**Data Analyst** with an ops background and an engineering mindset. I started in aeronautical engineering, spent almost three years in operations at **Amazon** and **Accenture** (identity verification, SLA tracking, case management, quality auditing), then completed an **M.S. in Data Science** at Pace University (GPA 3.79).
+My path's a bit unusual. I started in aeronautical engineering, spent a few years in operations at **Amazon** and **Accenture**, then did my **M.S. in Data Science** at Pace (3.79 GPA). Ops is where I learned where data breaks and why reports lie.
 
-I work in **SQL, Python, Power BI and Excel (Power Query, Power Pivot, DAX)**, and I'm in a 7-month **Data Engineering** bootcamp (dbt, Airflow, ETL), because knowing how data gets built makes me a better analyst. Most recently I volunteered at **Village Book Builders**, where I built a **Looker Studio** dashboard and automated weekly reporting with **Google Apps Script**.
+Now I build the reporting and pipelines that make data workflows actually reliable: **SQL, Python, Power BI and Excel** day to day, and **dbt, Snowflake and Airflow** on the pipeline side.
 
-Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles. Available immediately, full-time, authorized to work in the US (OPT-STEM).
+Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles. Available now.
 
 <img src="./assets/cards/missions.svg" alt="Missions" width="100%">
 

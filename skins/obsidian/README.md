@@ -10,7 +10,9 @@
   <a href="https://drive.google.com/file/d/1ddtBSydSnBSY5J0S1imE7lCA2Pk70Cj4/view?usp=sharing"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/btn-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/btn-3-light.svg"><img alt="Resume" src="./assets/cards/btn-3-dark.svg" height="40"></picture></a>
 </p>
 
-**Data Analyst** with an ops background and an engineering mindset: aeronautical engineering, then operations at **Amazon** and **Accenture**, then an **M.S. in Data Science** (Pace, GPA 3.79). I build reporting in **SQL, Python, Power BI and Excel**, and pipelines with **dbt, Snowflake and Airflow**. Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles, available immediately.
+My path's a bit unusual. I started in aeronautical engineering, spent a few years in operations at **Amazon** and **Accenture**, then did my **M.S. in Data Science** at Pace (3.79 GPA). Ops is where I learned where data breaks and why reports lie.
+
+Now I build the reporting and pipelines that make data workflows actually reliable: **SQL, Python, Power BI and Excel** day to day, and **dbt, Snowflake and Airflow** on the pipeline side. Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles. Available now.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/s-work-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/s-work-light.svg"><img alt="Selected work" src="./assets/cards/s-work-dark.svg" width="100%"></picture>
 

@@ -4,7 +4,7 @@
   "display_name": "Pruthvi Raj Pudi",
   "role": "Data Analyst",
   "focus": "Analytics Engineering",
-  "tagline": "I've spent years on the inside of data workflows. Now I build the reporting and pipelines that make them actually reliable.",
+  "tagline": "If a number doesn't add up, I want to know why before anyone else does.",
   "status": "Open to analyst & analytics engineering roles",
   "avatar_style": "auto",
   "game_title": "QUERY RUN",
@@ -49,7 +49,7 @@
   ],
   "player": {
     "class": "Data Analyst",
-    "tagline": "I've spent years on the inside of data workflows. Now I build the reporting and pipelines that make them actually reliable.",
+    "tagline": "If a number doesn't add up, I want to know why before anyone else does.",
     "attributes": [
       [
         "XP",
@@ -66,9 +66,9 @@
     ]
   },
   "about": [
-    "**Data Analyst** with an ops background and an engineering mindset. I started in aeronautical engineering, spent almost three years in operations at **Amazon** and **Accenture** (identity verification, SLA tracking, case management, quality auditing), then completed an **M.S. in Data Science** at Pace University (GPA 3.79).",
-    "I work in **SQL, Python, Power BI and Excel (Power Query, Power Pivot, DAX)**, and I'm in a 7-month **Data Engineering** bootcamp (dbt, Airflow, ETL), because knowing how data gets built makes me a better analyst. Most recently I volunteered at **Village Book Builders**, where I built a **Looker Studio** dashboard and automated weekly reporting with **Google Apps Script**.",
-    "Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles. Available immediately, full-time, authorized to work in the US (OPT-STEM)."
+    "My path's a bit unusual. I started in aeronautical engineering, spent a few years in operations at **Amazon** and **Accenture**, then did my **M.S. in Data Science** at Pace (3.79 GPA). Ops is where I learned where data breaks and why reports lie.",
+    "Now I build the reporting and pipelines that make data workflows actually reliable: **SQL, Python, Power BI and Excel** day to day, and **dbt, Snowflake and Airflow** on the pipeline side.",
+    "Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles. Available now."
   ],
   "contact": [
     {
@@ -95,7 +95,7 @@
   "missions": [
     {
       "title": "CRM & ERP Sales Data Warehouse",
-      "summary": "SQL Server medallion warehouse (Bronze, Silver, Gold) that unifies CRM and ERP data into one star schema, with automated quality checks on every join.",
+      "summary": "Built a SQL Server warehouse from scratch: Bronze, Silver and Gold layers that pull CRM and ERP data into one star schema, with quality checks at every layer so the joins hold up.",
       "repo": "crm-and-erp-sales-data-warehouse-project",
       "url": "https://github.com/pruthviiraj/crm-and-erp-sales-data-warehouse-project",
       "stack": [
@@ -108,11 +108,11 @@
       "pixel": "db",
       "category": "Data engineering",
       "metric": "3 layers",
-      "metric_label": "Bronze, Silver and Gold, unifying CRM and ERP data in SQL Server"
+      "metric_label": "Bronze, Silver, Gold. CRM and ERP data in one place."
     },
     {
       "title": "Olist Marketplace Data Pipeline",
-      "summary": "ELT on 99,441 orders: Python to Azure Blob Storage, Snowflake and dbt, with 135 passing checks. Findings and dashboards are next.",
+      "summary": "An ELT pipeline for 99,441 marketplace orders: Python to Azure Blob Storage, then Snowflake and dbt, with 135 checks passing. Findings and dashboards are next.",
       "repo": "olist-marketplace-pipeline",
       "url": "https://github.com/pruthviiraj/olist-marketplace-pipeline",
       "stack": [
@@ -125,11 +125,11 @@
       "pixel": "flow",
       "category": "Data engineering",
       "metric": "99,441",
-      "metric_label": "orders through Python, Azure, Snowflake and dbt, 135 checks passing"
+      "metric_label": "orders through Python, Azure, Snowflake and dbt"
     },
     {
       "title": "Workforce Analytics · Atlas Labs",
-      "summary": "4-page Power BI dashboard on 1,470 employees: 16.1% attrition diagnosed across 4 dimensions, with overtime the key driver and Sales Reps and Recruiters the highest-risk roles.",
+      "summary": "A 4-page Power BI dashboard on 1,470 employees. Attrition was 16.1%, overtime was the main driver, and Sales Reps and Recruiters were the highest-risk roles.",
       "url": "https://app.powerbi.com/view?r=eyJrIjoiMmQxMTk5YTktNzg4Yy00N2VkLTk5MDItNjg1MjU0NDIzMzliIiwidCI6ImIyN2RhZWIzLThjZmUtNDFiNi1iYTNhLWY1MzRhNGMzN2ZhNCJ9",
       "link_label": "Live dashboard",
       "stack": [
@@ -142,11 +142,11 @@
       "pixel": "chart",
       "category": "Analytics · Power BI",
       "metric": "16.1%",
-      "metric_label": "attrition diagnosed across 1,470 employees"
+      "metric_label": "attrition across 1,470 employees, driven by overtime"
     },
     {
       "title": "Sales & Financial Analysis · AtliQ Hardwares",
-      "summary": "8 Excel reports on $598.9M revenue across 23 markets: surfaced a 9.2% target miss, gross margin falling from 41.4% to 36.4%, and room to grow in NZ, Japan and the UK.",
+      "summary": "8 Excel reports on $598.9M of revenue across 23 markets. Found a 9.2% miss against target, gross margin sliding from 41.4% to 36.4%, and room to grow in New Zealand, Japan and the UK.",
       "repo": "Excel-Projects",
       "url": "https://github.com/pruthviiraj/Excel-Projects",
       "stack": [
@@ -159,11 +159,11 @@
       "pixel": "grid",
       "category": "Analytics · Excel",
       "metric": "$598.9M",
-      "metric_label": "revenue analysed across 23 markets, 9.2% target miss"
+      "metric_label": "revenue across 23 markets, 9.2% below target"
     },
     {
       "title": "Customer Churn Analysis · Telecom",
-      "summary": "Segmented 6,687 customers by age, data usage, plan and geography: 26.86% churn, pricing (38%) the top driver, and retention plays for each segment.",
+      "summary": "Split 6,687 telecom customers by age, data usage, plan and region. Churn was 26.86%, pricing was the top reason at 38%, and each segment got its own retention plan.",
       "repo": "Excel-Projects",
       "url": "https://github.com/pruthviiraj/Excel-Projects/tree/main/Customer%20Churn%20Analysis",
       "stack": [
@@ -176,7 +176,7 @@
       "pixel": "grid",
       "category": "Analytics · Excel",
       "metric": "26.86%",
-      "metric_label": "churn found in 6,687 customers, pricing the top driver"
+      "metric_label": "churn across 6,687 customers, pricing the top reason"
     }
   ],
   "campaign": [
@@ -186,7 +186,7 @@
       "org": "7-month program · exp. Nov 2026",
       "status": "in progress",
       "pixel": "book",
-      "note": "SQL pipelines, ETL, dbt, Airflow, cloud storage and data modeling, to go deeper on how the data behind a report gets built.",
+      "note": "Going deeper on the pipeline side: SQL pipelines, ETL, dbt, Airflow, cloud storage and data modeling.",
       "start": "2026-05",
       "end": "2026-11"
     },
@@ -196,7 +196,7 @@
       "org": "Village Book Builders · volunteer",
       "status": "cleared",
       "pixel": "chart",
-      "note": "Built a Looker Studio dashboard for real-time program visibility and automated the weekly report cycle with AI-assisted Google Apps Script.",
+      "note": "Kept the weekly program reports running in Google Sheets, built a Looker Studio dashboard and automated the report schedule with Apps Script. Small org, real problems, no hand-holding.",
       "start": "2025-09",
       "end": "2026-03"
     },
@@ -206,7 +206,7 @@
       "org": "Pace University",
       "status": "cleared",
       "pixel": "cap",
-      "note": "GPA 3.79. Machine learning, statistical modeling, big data analytics, data mining and scalable databases.",
+      "note": "3.79 GPA. Machine learning, statistical modeling, big data analytics, data mining and scalable databases.",
       "start": "2023-01",
       "end": "2024-12"
     },
@@ -216,7 +216,7 @@
       "org": "Amazon",
       "status": "cleared",
       "pixel": "brief",
-      "note": "80–90 HR cases a day in Salesforce; Excel tracking that helped cut escalations ~20%; QuickSight monitoring toward 99% SLA compliance.",
+      "note": "Handled 80–90 HR cases a day in Salesforce. My Excel tracking helped cut escalations by about 20%, and I watched QuickSight dashboards to keep SLA compliance at 99%.",
       "start": "2021-10",
       "end": "2022-07"
     },
@@ -226,7 +226,7 @@
       "org": "Accenture",
       "status": "cleared",
       "pixel": "brief",
-      "note": "98%+ accuracy verifying identity records with SQL lookups; promoted to quality auditor; trained 20+ associates on the team's Excel reporting standard.",
+      "note": "Verified identity records at 98%+ accuracy using SQL lookups, moved up to quality auditor, and trained 20+ associates on our Excel reporting.",
       "start": "2019-10",
       "end": "2021-10"
     },
@@ -236,7 +236,7 @@
       "org": "MLR Institute of Technology",
       "status": "cleared",
       "pixel": "cap",
-      "note": "Systems thinking, quantitative analysis and technical communication.",
+      "note": "Where the systems thinking started.",
       "start": "2015-08",
       "end": "2019-09"
     }
@@ -520,8 +520,8 @@
       ]
     }
   ],
-  "footer": "Open to analyst and analytics engineering roles · available immediately",
+  "footer": "Open to analyst and analytics engineering roles. Available now.",
   "show_views": true,
-  "now": "Data Engineering bootcamp · dbt, Airflow · finishing Nov 2026",
-  "about_short": "**Data Analyst** with an ops background and an engineering mindset: aeronautical engineering, then operations at **Amazon** and **Accenture**, then an **M.S. in Data Science** (Pace, GPA 3.79). I build reporting in **SQL, Python, Power BI and Excel**, and pipelines with **dbt, Snowflake and Airflow**. Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles, available immediately."
+  "now": "Data Engineering bootcamp · dbt and Airflow · wrapping up Nov 2026",
+  "about_short": "My path's a bit unusual. I started in aeronautical engineering, spent a few years in operations at **Amazon** and **Accenture**, then did my **M.S. in Data Science** at Pace (3.79 GPA). Ops is where I learned where data breaks and why reports lie.\n\nNow I build the reporting and pipelines that make data workflows actually reliable: **SQL, Python, Power BI and Excel** day to day, and **dbt, Snowflake and Airflow** on the pipeline side. Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles. Available now."
 }

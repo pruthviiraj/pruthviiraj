@@ -166,10 +166,71 @@ def glyph(name, x, y, size, fill, bg):
     return C(12, 12, 4)
 
 
+# name -> (kind, value, brand colour). Simple Icons hexes, with readable stand-ins where the official
+# colour is near-black (pandas, NumPy, AWS) and recognisable product colours for the drawn marks.
+TOOLS = {
+    "sql": ("glyph", "db", "#E8A33D"), "sql server": ("glyph", "db", "#CC2927"), "t-sql": ("glyph", "code", "#CC2927"),
+    "python": ("icon", "python", "#3776AB"), "sheets & apps script": ("icon", "googlesheets", "#34A853"),
+    "pandas": ("icon", "pandas", "#E70488"), "numpy": ("icon", "numpy", "#4DABCF"), "mysql": ("icon", "mysql", "#4479A1"),
+    "postgresql": ("icon", "postgresql", "#4169E1"), "power bi": ("glyph", "bars", "#F2C811"),
+    "excel": ("glyph", "grid", "#21A366"), "amazon quicksight": ("icon", "amazonwebservices", "#FF9900"),
+    "salesforce": ("icon", "salesforce", "#00A1E0"), "tableau": ("icon", "tableau", "#E97627"),
+    "etl": ("glyph", "flow", "#8B5CF6"), "data cleaning & validation": ("glyph", "check", "#10B981"),
+    "data validation": ("glyph", "check", "#10B981"), "data modeling": ("glyph", "schema", "#06B6D4"),
+    "star schema": ("glyph", "schema", "#06B6D4"), "kpi design": ("glyph", "bars", "#EC4899"),
+    "databricks": ("icon", "databricks", "#FF3621"), "git": ("icon", "git", "#F05032"),
+    "aws s3": ("icon", "amazons3", "#569A31"), "pyspark": ("icon", "apachespark", "#E25A1C"),
+    "dax": ("glyph", "sigma", "#F59E0B"), "power query": ("glyph", "funnel", "#21A366"),
+    "power pivot": ("glyph", "pivot", "#21A366"), "looker studio": ("icon", "looker", "#4285F4"),
+    "snowflake": ("icon", "snowflake", "#29B5E8"), "dbt": ("icon", "dbt", "#FF694B"),
+    "azure blob": ("glyph", "cloud", "#0078D4"), "jira": ("icon", "jira", "#0052CC"),
+    "monday.com": ("glyph", "board", "#FF3D57"), "chatgpt": ("icon", "openai", "#10A37F"),
+    "claude": ("icon", "claude", "#D97757"),
+}
+
+
+def _lum(h):
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    lin = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+
+
+def tuned(hexc, bg, target=3.0):
+    """Nudge a brand colour toward white (dark themes) or black (light themes) until it reads."""
+    dark = _lum(bg) < 0.3
+    base = [int(hexc[i:i + 2], 16) for i in (1, 3, 5)]
+    to = 255 if dark else 0
+    for k in range(0, 11):
+        c = "#" + "".join(f"{round(v + (to - v) * k / 10):02X}" for v in base)
+        la, lb = sorted((_lum(c), _lum(bg)), reverse=True)
+        if (la + 0.05) / (lb + 0.05) >= (target if dark else 2.2):
+            return c
+    return c
+
+
+def tool(it):
+    """Resolve a tool's mark and colour from the item (icon/glyph/color keys) or the TOOLS table."""
+    known = TOOLS.get(it["name"].lower())
+    kind = "icon" if it.get("icon") else ("glyph" if it.get("glyph") else (known[0] if known else "glyph"))
+    val = it.get("icon") or it.get("glyph") or (known[1] if known else "")
+    col = it.get("color") or (known[2] if known else None)
+    return kind, val, col
+
+
 def mark(it, x, y, size, fill, bg):
-    if it.get("icon"):
-        return icon(it["icon"], x, y, size, fill)
-    return glyph(it.get("glyph") or "", x, y, size, fill, bg)
+    kind, val, _ = tool(it)
+    if kind == "icon" and val:
+        return icon(val, x, y, size, fill)
+    return glyph(val, x, y, size, fill, bg)
+
+
+def tile(it, x, y, size, t, fallback):
+    """App-icon style: the mark in its brand colour on a soft tint of the same colour."""
+    _, _, col = tool(it)
+    col = tuned(col, t["bg"]) if col else fallback
+    pad = size * 0.2
+    return (rect(x, y, size, size, size * 0.28, col, extra=f' fill-opacity="{0.16 if _lum(t["bg"]) < 0.3 else 0.13}"')
+            + mark(it, x + pad, y + pad, size - 2 * pad, col, t["bg"]))
 
 
 def surface(s, t, w, h, rx=24, glows=None, grain=False, ident="c", edge_light=False):
@@ -365,9 +426,15 @@ def project(mi, i, P, t, side):
     s.add(s.t("geist", truncate("geist", lab, 16, cw - 64), 32, my + 34, 16, t["t2"]))
     reserve = (tw("geist_md", "In progress", 12.5) + 40) if mi.get("status") == "in progress" else (
         90 if mi.get("stars") else 0)
-    s.add(s.t("geist_sb", truncate("geist_sb", mi["title"], 21, cw - 64, -0.3), 32, H - 64, 21, t["t1"], tracking=-0.3))
-    stack = " · ".join(mi.get("stack", [])[:4])
-    s.add(s.t("geist", truncate("geist", stack, 14, cw - 64 - reserve), 32, H - 36, 14, t["t3"]))
+    s.add(s.t("geist_sb", truncate("geist_sb", mi["title"], 21, cw - 64, -0.3), 32, H - 72, 21, t["t1"], tracking=-0.3))
+    tx, limit = 32, cw - 32 - reserve
+    for tag in mi.get("stack", [])[:4]:
+        wtag = 22 + 7 + tw("geist", tag, 13.5) + 16
+        if tx + wtag - 16 > limit:
+            break
+        s.add(tile({"name": tag}, tx, H - 52, 22, t, t["t3"]))
+        s.add(s.t("geist", tag, tx + 29, H - 36, 13.5, t["t2"]))
+        tx += wtag
     if wide and mi.get("summary"):
         sx = cw * 0.55
         s.add(rect(sx - 28, 92, 1, 120, 0, t["line"]))
@@ -417,7 +484,7 @@ def toolkit(m, P, t):
         xx, line_items, rows_g = 40 + tw("geist_md", g["group"], 13.5) + 28, [], []
         x_start = xx
         for it in g["items"]:
-            wi = 18 + 8 + tw("geist", it["name"], 15) + 26
+            wi = 24 + 9 + tw("geist", it["name"], 15) + 26
             if xx + wi > W - 40 and line_items:
                 rows_g.append(line_items)
                 line_items, xx = [], x_start
@@ -446,8 +513,8 @@ def toolkit(m, P, t):
             col = {3: t["t1"], 2: t["t2"], 1: t["t3"]}.get(it["lvl"], t["t2"])
             font = "geist_md" if it["lvl"] == 3 else "geist"
             yy = 140 + j * lh
-            s.add(mark(it, x, yy - 14.5, 18, col, t["bg"]))
-            s.add(s.t(font, truncate(font, it["name"], 16, colw - 54), x + 28, yy, 16, col))
+            s.add(tile(it, x, yy - 19, 26, t, col))
+            s.add(s.t(font, truncate(font, it["name"], 16, colw - 60), x + 36, yy, 16, col))
     if groups:
         s.add("</g>")
     y = 140 + rows * lh - 4
@@ -456,8 +523,8 @@ def toolkit(m, P, t):
         s.add(s.t("geist_md", g["group"], 40, y + 30, 13.5, t["t3"]))
         for r, items in enumerate(rows_g):
             for xx, it in items:
-                s.add(mark(it, xx, y + 30 + r * 32 - 13.5, 17, t["t2"], t["bg"]))
-                s.add(s.t("geist", it["name"], xx + 26, y + 30 + r * 32, 15, t["t2"]))
+                s.add(tile(it, xx, y + 30 + r * 32 - 17, 24, t, t["t2"]))
+                s.add(s.t("geist", it["name"], xx + 33, y + 30 + r * 32, 15, t["t2"]))
         y += 34 + 32 * len(rows_g)
     return s.render()
 

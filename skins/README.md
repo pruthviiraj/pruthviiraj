@@ -20,7 +20,7 @@ Minimal. Warm paper, gentle sand and sage light, a serif for the name and number
 
 ## Obsidian
 
-Minimal. True black, metallic type, one thin coloured edge light.
+Minimal. True black, metallic type, one thin colored edge light.
 
 <a href="./obsidian"><picture><source media="(prefers-color-scheme: dark)" srcset="./obsidian/assets/cards/hero-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./obsidian/assets/cards/hero-light.svg"><img src="./obsidian/assets/cards/hero-dark.svg" alt="Obsidian" width="100%"></picture></a>
 

@@ -24,7 +24,7 @@ DESIGNS = {m.NAME: m for m in (minimal.midnight, minimal.ivory, minimal.obsidian
 BLURBS = {
     "midnight": "Minimal. Deep navy-black, a soft cobalt and peach glow behind frosted glass.",
     "ivory": "Minimal. Warm paper, gentle sand and sage light, a serif for the name and numbers.",
-    "obsidian": "Minimal. True black, metallic type, one thin coloured edge light.",
+    "obsidian": "Minimal. True black, metallic type, one thin colored edge light.",
     "arcade": "Playful. A game screen where a pixel ship flies the real contribution grid.",
 }
 ROOT = core.SKIN.parent
