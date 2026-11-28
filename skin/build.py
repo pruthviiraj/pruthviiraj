@@ -18,10 +18,11 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import core                                         # noqa: E402
 from content import GALLERY                                  # noqa: E402
-from designs import arcade, minimal                          # noqa: E402
+from designs import arcade, minimal, showcase                # noqa: E402
 
-DESIGNS = {m.NAME: m for m in (minimal.midnight, minimal.ivory, minimal.obsidian, arcade)}
+DESIGNS = {m.NAME: m for m in (showcase, minimal.midnight, minimal.ivory, minimal.obsidian, arcade)}
 BLURBS = {
+    "showcase": "Showcase. Animated dark cards with real charts: typing roles, stats ring, language donut, activity chart, 3D calendar, timeline, radar.",
     "midnight": "Minimal. Deep navy-black, a soft cobalt and peach glow behind frosted glass.",
     "ivory": "Minimal. Warm paper, gentle sand and sage light, a serif for the name and numbers.",
     "obsidian": "Minimal. True black, metallic type, one thin colored edge light.",

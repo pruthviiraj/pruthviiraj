@@ -1,5 +1,5 @@
 {
-  "design": "midnight",
+  "design": "showcase",
   "username": "pruthviiraj",
   "display_name": "Pruthvi Raj Pudi",
   "role": "Data Analyst",
@@ -78,8 +78,9 @@
     },
     {
       "label": "Portfolio",
-      "icon": "notion",
-      "url": "https://pruthvirajpudi.notion.site/pruthvi-raj-pudi"
+      "glyph": "globe",
+      "pixel": "target",
+      "url": "https://pruthvirajpudi.com"
     },
     {
       "label": "Email",
@@ -523,5 +524,63 @@
   "footer": "Open to analyst and analytics engineering roles. Available now.",
   "show_views": true,
   "now": "Data Engineering bootcamp · dbt and Airflow · wrapping up Nov 2026",
-  "about_short": "My path's a bit unusual. I started in aeronautical engineering, spent a few years in operations at **Amazon** and **Accenture**, then did my **M.S. in Data Science** at Pace (3.79 GPA). Ops is where I learned where data breaks and why reports lie.\n\nNow I build the reporting and pipelines that make data workflows actually reliable: **SQL, Python, Power BI and Excel** day to day, and **dbt, Snowflake and Airflow** on the pipeline side. Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles. Available now."
+  "about_short": "My path's a bit unusual. I started in aeronautical engineering, spent a few years in operations at **Amazon** and **Accenture**, then did my **M.S. in Data Science** at Pace (3.79 GPA). Ops is where I learned where data breaks and why reports lie.\n\nNow I build the reporting and pipelines that make data workflows actually reliable: **SQL, Python, Power BI and Excel** day to day, and **dbt, Snowflake and Airflow** on the pipeline side. Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles. Available now.",
+  "roles": [
+    "Data Analyst",
+    "BI Analyst",
+    "Business Analyst",
+    "Operations Analyst",
+    "Analytics Engineer"
+  ],
+  "radar": [
+    {
+      "axis": "SQL",
+      "items": [
+        "SQL",
+        "T-SQL",
+        "MySQL",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "axis": "Python",
+      "items": [
+        "Python",
+        "Pandas",
+        "NumPy"
+      ]
+    },
+    {
+      "axis": "BI & dashboards",
+      "items": [
+        "Power BI",
+        "Amazon QuickSight",
+        "Tableau"
+      ]
+    },
+    {
+      "axis": "Spreadsheets",
+      "items": [
+        "Excel",
+        "Sheets & Apps Script"
+      ]
+    },
+    {
+      "axis": "Data engineering",
+      "items": [
+        "ETL",
+        "Data cleaning & validation",
+        "Data modeling",
+        "Databricks",
+        "PySpark"
+      ]
+    },
+    {
+      "axis": "Cloud",
+      "items": [
+        "AWS S3",
+        "Databricks"
+      ]
+    }
+  ]
 }

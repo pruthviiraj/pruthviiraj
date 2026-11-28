@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/pruthvirajpudi/"><img src="./assets/cards/btn-0.svg" alt="LinkedIn" height="42"></a>&nbsp;
-  <a href="https://pruthvirajpudi.notion.site/pruthvi-raj-pudi"><img src="./assets/cards/btn-1.svg" alt="Portfolio" height="42"></a>&nbsp;
+  <a href="https://pruthvirajpudi.com"><img src="./assets/cards/btn-1.svg" alt="Portfolio" height="42"></a>&nbsp;
   <a href="mailto:pruthvirajpudi@gmail.com"><img src="./assets/cards/btn-2.svg" alt="Email" height="42"></a>&nbsp;
   <a href="https://drive.google.com/file/d/1ddtBSydSnBSY5J0S1imE7lCA2Pk70Cj4/view?usp=sharing"><img src="./assets/cards/btn-3.svg" alt="Resume" height="42"></a>
 </p>
@@ -38,6 +38,6 @@ Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Ana
 
 <img src="./assets/cards/footer.svg" alt="Thanks for playing" width="100%">
 
-<p align="center"><sub>README skins: <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/midnight">Midnight</a> · <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/ivory">Ivory</a> · <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/obsidian">Obsidian</a> · <b>Query Run</b></sub></p>
+<p align="center"><sub>README skins: <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/showcase">Showcase</a> · <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/midnight">Midnight</a> · <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/ivory">Ivory</a> · <a href="https://github.com/pruthviiraj/pruthviiraj/tree/main/skins/obsidian">Obsidian</a> · <b>Query Run</b></sub></p>
 
 <p align="center"><img alt="Profile views" src="https://komarev.com/ghpvc/?username=pruthviiraj&label=PROFILE%20VIEWS&color=FFC24B&style=flat-square"></p>

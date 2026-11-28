@@ -163,6 +163,8 @@ def glyph(name, x, y, size, fill, bg):
         return R(2.5, 3, 9, 7, 1.5) + R(12.5, 14, 9, 7, 1.5) + S("M7 10v7.5h5.5", 2)
     if name == "board":
         return C(5, 12, 3) + C(12, 12, 3) + C(19, 12, 3)
+    if name == "globe":
+        return S("M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c2.6 2.7 3.8 5.7 3.8 9s-1.2 6.3-3.8 9M12 3c-2.6 2.7-3.8 5.7-3.8 9s1.2 6.3 3.8 9", 1.8)
     return C(12, 12, 4)
 
 
@@ -385,6 +387,8 @@ def button(item, primary, t):
         fg, ic = t["t1"], t["t2"]
     if item.get("icon"):
         s.add(icon(item["icon"], 22, (H - 18) / 2, 18, ic))
+    elif item.get("glyph"):
+        s.add(glyph(item["glyph"], 22, (H - 18) / 2, 18, ic, t["bg"]))
     else:
         s.add(rect(24, H / 2 - 9, 13, 17, 2.5, "none", ic, 1.6))
     s.add(s.t("geist_md", item["label"], 50, H / 2 + 5.6, fs, fg, tracking=-0.1))

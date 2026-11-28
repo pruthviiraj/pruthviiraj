@@ -1,0 +1,352 @@
+"""I · Showcase. A GitSkins-style profile README: flat near-black cards, thin borders, cyan eyebrows in
+mono caps, big bold numbers, outlined tool chips. The hero art is the real contribution calendar in 3D.
+Six blocks: hero (with HUD), toolkit, projects, career, certifications, footer. Single dark theme."""
+from content import gallery_line, model
+from core import PULSE_CSS, Svg, arrow, esc, fit, header_comment, icon, line, pulse, rect, truncate, tw, wrap, about_md
+from designs.minimal import glyph, odometer, tool, tuned
+
+NAME = "showcase"
+ASSET_DIR = "assets/cards"
+W = 1200
+C = {"card": "#0D1321", "card2": "#111A2B", "border": "#1C2537", "border2": "#27324A",
+     "t1": "#F3F6FB", "t2": "#9AA6BF", "t3": "#5E6A85", "cyan": "#22D3EE", "yellow": "#FACC15", "green": "#39D353"}
+GH = ["#161B22", "#0E4429", "#006D32", "#26A641", "#39D353"]      # GitHub's own contribution greens
+CAPS = 2.6
+CSS = (PULSE_CSS +
+       "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}"
+       "@keyframes roll{from{transform:translateY(0)}}"
+       "@keyframes grow{from{transform:scaleY(0)}}"
+       "@keyframes rise{from{opacity:0;transform:translateY(10px)}}"
+       "@keyframes pop{from{opacity:0;transform:scale(.7)}}"
+       "@keyframes draw{from{stroke-dashoffset:var(--L)}}")
+Q = chr(34)
+
+
+def hexmix(a, b, k):
+    pa = [int(a[i:i + 2], 16) for i in (1, 3, 5)]
+    pb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * k):02X}" for x, y in zip(pa, pb))
+
+
+def card(s, w, h, rx=18):
+    s.css.append(CSS)
+    s.add(rect(0, 0, w, h, rx, C["card"]))
+    s.add(rect(0.5, 0.5, w - 1, h - 1, rx, "none", C["border"], 1))
+    s.add(line(rx, 0.75, w - rx, 0.75, "#FFFFFF", 1, 0.06))
+
+
+def eyebrow(s, x, y, text, col=None, anchor="start", size=13.5):
+    s.add(s.t("gmono_md", text.upper(), x + (CAPS if anchor == "end" else 0), y, size, col or C["cyan"],
+              tracking=CAPS, anchor=anchor))
+
+
+def brand(name):
+    _, _, col = tool({"name": name})
+    return tuned(col or C["cyan"], C["card"], 3.0)
+
+
+def mark(name, x, y, size, col):
+    kind, val, _ = tool({"name": name})
+    return icon(val, x, y, size, col) if kind == "icon" and val else glyph(val, x, y, size, col, C["card"])
+
+
+def chip(s, name, x, y, h=36, size=13.5, delay=None):
+    """Outlined tool chip: brand-coloured mark and border, white label."""
+    col = brand(name)
+    w = 14 + 18 + 9 + tw("geist_md", name, size) + 16
+    st = (f' style="transform-origin:{x + w / 2:.0f}px {y + h / 2:.0f}px;transform-box:view-box;'
+          f'animation:pop .5s {delay:.2f}s cubic-bezier(.2,.9,.3,1.2) backwards"') if delay is not None else ""
+    s.add(f'<g{st}>{rect(x, y, w, h, h / 2, col, extra=" fill-opacity=" + Q + ".07" + Q)}'
+          f'{rect(x + 0.6, y + 0.6, w - 1.2, h - 1.2, h / 2, "none", col, 1.2, " stroke-opacity=" + Q + ".55" + Q)}'
+          f'{mark(name, x + 14, y + (h - 18) / 2, 18, col)}'
+          f'{s.t("geist_md", name, x + 41, y + h / 2 + size * 0.36, size, C["t1"])}</g>')
+    return w
+
+
+# ------------------------------------------------------------------ hero
+
+def hero(m):
+    H = 612
+    s = Svg(W, H, f"{m.name}, {m.cls}: {m.total:,} contributions in the last year", m.tagline)
+    card(s, W, H, 20)
+    eyebrow(s, 48, 62, f"{m.cls} · @{m.login}")
+    eyebrow(s, W - 48, 62, f"{m.total:,} contributions", C["yellow"], anchor="end")
+    ns = fit("geist_sb", m.name, 58, 760, -0.035)
+    s.add(s.t("geist_sb", m.name, 46, 134, ns, C["t1"], tracking=-0.035 * ns))
+
+    # typing roles; the resting state shows the first one in full
+    roles = m.c.get("roles") or [m.cls]
+    fs, ty = 21, 178
+    s.add(s.t("gmono_md", ">", 48, ty, fs, C["cyan"]))
+    px = 48 + tw("gmono_md", "> ", fs)
+    T = 3.4
+    cyc = T * len(roles)
+    caret_t, caret_x = [0.0], [px + tw("gmono_md", roles[0], fs) + 4]
+    for k, role in enumerate(roles):
+        L = len(role)
+        t0, t_typed, t_hold, t_del = k * T, k * T + 1.0, k * T + 2.5, k * T + 3.1
+        pts = [(t0 + (t_typed - t0) * j / L, tw("gmono_md", role[:j], fs)) for j in range(0, L + 1)]
+        pts.append((t_hold, pts[-1][1]))
+        pts += [(t_hold + (t_del - t_hold) * (L - j) / L, tw("gmono_md", role[:j], fs)) for j in range(L - 1, -1, -1)]
+        pairs = sorted({round(t / cyc, 4): v for t, v in pts}.items())
+        if pairs[0][0] > 0:
+            pairs.insert(0, (0.0, 0.0))
+        base = tw("gmono_md", role, fs) if k == 0 else 0
+        s.defs.append(f'<clipPath id="ty{k}"><rect x="{px}" y="{ty - fs}" width="{base:.1f}" height="{fs + 9}">'
+                      f'<animate attributeName="width" dur="{cyc}s" repeatCount="indefinite" calcMode="discrete" '
+                      f'keyTimes="{";".join(str(a) for a, _ in pairs)}" values="{";".join(f"{v:.1f}" for _, v in pairs)}"/>'
+                      f'</rect></clipPath>')
+        s.add(f'<g clip-path="url(#ty{k})">{s.t("gmono_md", role, px, ty, fs, C["t1"])}</g>')
+        for a, v in pairs:
+            if k * T / cyc - 1e-6 <= a < (k + 1) * T / cyc - 1e-6 and a > 0:
+                caret_t.append(a)
+                caret_x.append(px + v + 4)
+    s.add(f'<rect x="{caret_x[0]:.1f}" y="{ty - fs * 0.8:.1f}" width="2.5" height="{fs * 0.95:.1f}" fill="{C["cyan"]}" '
+          f'style="animation:blink 1s steps(1) infinite"><animate attributeName="x" dur="{cyc}s" repeatCount="indefinite" '
+          f'calcMode="discrete" keyTimes="{";".join(str(a) for a in caret_t)}" '
+          f'values="{";".join(f"{v:.1f}" for v in caret_x)}"/></rect>')
+    s.add(s.t("geist", truncate("geist", m.tagline, 16.5, W - 96), 48, 214, 16.5, C["t2"]))
+
+    # the real contribution calendar, in 3D, in GitHub's greens
+    weeks = m.weeks
+    mx = max((dd["count"] for wk in weeks for dd in wk), default=1) or 1
+    sz = 16.8
+    u, v = (sz, sz * 0.16), (-sz * 0.5, sz * 0.36)
+    ox, oy = 186, 304
+    cells = sorted(((wi, dd["weekday"], dd["count"]) for wi, wk in enumerate(weeks) for dd in wk),
+                   key=lambda c: (c[0] + c[1], c[0]))
+
+    def poly(pts, f):
+        return f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="{f}"/>'
+
+    parts = []
+    for wi, di, n in cells:
+        lv = m.level(n)
+        h = 2.5 if n == 0 else 5 + 52 * (n / mx) ** 0.7
+        P = (ox + wi * u[0] + di * v[0], oy + wi * u[1] + di * v[1])
+        k = 0.84
+        A, B = P, (P[0] + u[0] * k, P[1] + u[1] * k)
+        Cc, D = (B[0] + v[0] * k, B[1] + v[1] * k), (P[0] + v[0] * k, P[1] + v[1] * k)
+
+        def up(q):
+            return (q[0], q[1] - h)
+
+        col = GH[lv]
+        g = (poly((up(B), up(Cc), Cc, B), hexmix(col, "#000000", .42)) + poly((up(D), up(Cc), Cc, D), hexmix(col, "#000000", .25))
+             + poly((up(A), up(B), up(Cc), up(D)), col if n else "#1A2130"))
+        if n:
+            bx, by = (B[0] + D[0]) / 2, (B[1] + D[1]) / 2
+            g = (f'<g style="transform-origin:{bx:.0f}px {by:.0f}px;transform-box:view-box;'
+                 f'animation:grow .9s {0.15 + wi * 0.022:.2f}s cubic-bezier(.2,.8,.2,1) backwards">{g}</g>')
+        parts.append(g)
+    s.add("".join(parts))
+    lx, ly = W - 48, 262
+    s.add(s.t("gmono", "MORE", lx, ly, 11, C["t3"], tracking=1.4, anchor="end"))
+    lx -= tw("gmono", "MORE", 11, 1.4) + 8
+    for col in reversed(GH):
+        lx -= 14
+        s.add(rect(lx, ly - 10, 11, 11, 2.5, col if col != GH[0] else "#1A2130"))
+    s.add(s.t("gmono", "LESS", lx - 8, ly, 11, C["t3"], tracking=1.4, anchor="end"))
+
+    # HUD
+    tiles = [("Contributions", f"{m.total:,}", "last 12 months"), ("Current streak", f"{m.streak}", "days"),
+             ("Active days", f"{m.active}", f"{100 * m.active / max(len(m.x['days']), 1):.0f}% of the year"),
+             ("Public repos", f"{m.repos}", "non-fork")]
+    ty0, th, gap = 502, 84, 16
+    tw_ = (W - 96 - gap * 3) / 4
+    for i, (lab, val, sub) in enumerate(tiles):
+        x = 48 + i * (tw_ + gap)
+        s.add(rect(x, ty0, tw_, th, 12, C["card2"], C["border2"], 1))
+        eyebrow(s, x + 20, ty0 + 28, lab, C["t3"], size=11.5)
+        end = odometer(s, "geist_sb", val, x + 19, ty0 + 66, 30, C["t1"], delay=0.4 + i * 0.15, ident=f"h{i}")
+        s.add(s.t("geist", sub, end + 10, ty0 + 66, 13, C["t3"]))
+    return s.render()
+
+
+def button(item, primary):
+    H, fs = 48, 15
+    col = {"linkedin": "#0A66C2", "notion": "#FFFFFF", "gmail": "#EA4335"}.get(item.get("icon", ""),
+                                                                            C["cyan"] if item.get("glyph") else C["yellow"])
+    col = tuned(col, C["card"], 3.0)
+    w = 18 + 18 + 10 + tw("geist_sb", item["label"], fs) + 22
+    s = Svg(round(w), H, item["label"])
+    s.add(rect(0, 0, w, H, H / 2, C["card"]))
+    s.add(rect(0.6, 0.6, w - 1.2, H - 1.2, H / 2 - 0.6, "none", C["cyan"] if primary else C["border2"], 1.3))
+    if item.get("icon"):
+        s.add(icon(item["icon"], 18, (H - 18) / 2, 18, col))
+    elif item.get("glyph"):
+        s.add(glyph(item["glyph"], 18, (H - 18) / 2, 18, col, C["card"]))
+    else:
+        s.add(rect(20, H / 2 - 9, 13, 17, 2.5, "none", col, 1.6))
+    s.add(s.t("geist_sb", item["label"], 46, H / 2 + 5.4, fs, C["t1"]))
+    return s.render()
+
+
+# ------------------------------------------------------------------ toolkit
+
+def toolkit(m):
+    groups = m.inventory
+    lab_w, x_end = 210, W - 40
+    layout, y, k = [], 96, 0
+    for g in groups:
+        items = sorted(g["items"], key=lambda it: -it["lvl"])
+        xx, gy, row = 40 + lab_w, y, []
+        for it in items:
+            wch = 14 + 18 + 9 + tw("geist_md", it["name"], 13.5) + 16
+            if xx + wch > x_end and xx > 40 + lab_w:
+                xx, y = 40 + lab_w, y + 46
+            row.append((it["name"], xx, y, k))
+            xx += wch + 10
+            k += 1
+        layout.append((g["group"], gy, row))
+        y += 46 + 20
+    H = y + 6
+    s = Svg(W, H, "Toolkit: " + "; ".join(f'{g["group"]}: {", ".join(it["name"] for it in g["items"])}' for g in groups))
+    card(s, W, H)
+    eyebrow(s, 40, 56, "Toolkit")
+    eyebrow(s, W - 40, 56, f"{sum(len(g['items']) for g in groups)} tools", C["t3"], anchor="end")
+    for gi, (label, gy, row) in enumerate(layout):
+        if gi:
+            s.add(line(40, gy - 12, W - 40, gy - 12, C["border"]))
+        eyebrow(s, 40, gy + 23, label, C["t3"], size=11.5)
+        for name, x, y_, k in row:
+            chip(s, name, x, y_, delay=0.1 + k * 0.03)
+    return s.render()
+
+
+# ------------------------------------------------------------------ projects
+
+def missions_head(m):
+    H = 84
+    s = Svg(W, H, "Featured work")
+    card(s, W, H, 16)
+    eyebrow(s, 40, 50, "Missions · featured work")
+    shipped = sum(1 for mi in m.missions if mi["status"] == "cleared")
+    eyebrow(s, W - 40, 50, f"{len(m.missions)} projects · {shipped} shipped", C["t3"], anchor="end")
+    return s.render()
+
+
+def mission(mi, i):
+    H = 96
+    s = Svg(W, H, f'{mi["title"]}: {mi.get("summary", "")}')
+    card(s, W, H, 14)
+    s.add(f'<g style="animation:rise .6s {0.1 + 0.1 * i:.2f}s ease-out backwards">')
+    s.add(s.t("gmono_md", f"{i:02d}", 32, 55, 15, C["t3"]))
+    lead = (mi.get("stack") or ["SQL"])[0]
+    col = brand(lead)
+    s.add(rect(78, 28, 40, 40, 10, col, extra=' fill-opacity=".12"'))
+    s.add(rect(78.6, 28.6, 38.8, 38.8, 9.4, "none", col, 1, ' stroke-opacity=".45"'))
+    s.add(mark(lead, 88, 38, 20, col))
+    s.add(s.t("geist_sb", truncate("geist_sb", mi["title"], 18, 700, -0.2), 140, 44, 18, C["t1"], tracking=-0.2))
+    s.add(s.t("geist", truncate("geist", mi.get("metric_label") or mi.get("summary", ""), 14.5, 700), 140, 70, 14.5, C["t2"]))
+    met = mi.get("metric", "")
+    ms = fit("geist_sb", met, 26, 210, -0.02)
+    s.add(s.t("geist_sb", met, W - 70, 52, ms, C["cyan"], anchor="end", tracking=-0.5))
+    sub = mi.get("category", "")
+    if mi["status"] == "in progress":
+        s.add(pulse(W - 70 - tw("geist", sub, 12.5) - 12, 70, 3.5, C["yellow"], 2.4))
+    s.add(s.t("geist", sub, W - 70, 74, 12.5, C["t3"], anchor="end"))
+    s.add(arrow(W - 38, 48, 10, C["t3"], 1.6))
+    s.add("</g>")
+    return s.render()
+
+
+# ------------------------------------------------------------------ career
+
+def career(m):
+    stages = list(reversed(m.campaign))
+    H = 300
+    s = Svg(W, H, "Career: " + "; ".join(f'{st["when"]} {st["title"]}, {st["org"]}' for st in stages))
+    card(s, W, H)
+    eyebrow(s, 40, 56, "Career")
+    eyebrow(s, W - 40, 56, "engineering to data", C["t3"], anchor="end")
+    n = len(stages)
+    colw = (W - 80) / n
+    y0 = 140
+    x0, x1 = 40 + colw / 2, 40 + colw * (n - 0.5)
+    L = x1 - x0
+    s.add(line(x0, y0, x1, y0, C["border2"], 2))
+    s.add(f'<line x1="{x0:.0f}" y1="{y0}" x2="{x1:.0f}" y2="{y0}" stroke="{C["cyan"]}" stroke-width="2" '
+          f'stroke-opacity=".7" stroke-dasharray="{L:.0f}" style="--L:{L:.0f};animation:draw 1.8s .2s ease-out backwards"/>')
+    for k, st in enumerate(stages):
+        cx = 40 + colw * (k + 0.5)
+        d = 0.25 + 0.25 * k
+        live = st["status"] == "in progress"
+        col = C["yellow"] if live else C["cyan"]
+        s.add(f'<g style="animation:rise .6s {d:.2f}s ease-out backwards">')
+        s.add(s.t("gmono_md", st["when"].upper(), cx, y0 - 26, 12.5, col, tracking=1.4, anchor="middle"))
+        s.add(f'<circle cx="{cx:.0f}" cy="{y0}" r="7" fill="{C["card"]}" stroke="{col}" stroke-width="2.4"/>')
+        if live:
+            s.add(f'<circle cx="{cx:.0f}" cy="{y0}" r="7" fill="none" stroke="{col}" stroke-width="2" '
+                  f'style="transform-origin:{cx:.0f}px {y0}px;transform-box:view-box;animation:pulse 2.4s ease-out infinite"/>')
+        tl = wrap("geist_sb", st["title"], 14.5, colw - 18, 2)
+        for j, ln in enumerate(tl):
+            s.add(s.t("geist_sb", ln, cx, y0 + 40 + j * 19, 14.5, C["t1"], anchor="middle"))
+        for j, ln in enumerate(wrap("geist", st["org"], 13, colw - 18, 2)):
+            s.add(s.t("geist", ln, cx, y0 + 46 + 19 * len(tl) + j * 17, 13, C["t2"], anchor="middle"))
+        s.add("</g>")
+    return s.render()
+
+
+# ------------------------------------------------------------------ certifications + footer
+
+ISSUER = {"google": "#4285F4", "datacamp": "#03EF62", "databricks": "#FF3621"}
+
+
+def cert(a, i, n):
+    CW, H = 400, 150
+    left = 0 if i == 1 else (8 if i == n else 4)
+    w = 392
+    col = tuned(next((v for k, v in ISSUER.items() if k in a["issuer"].lower()), C["cyan"]), C["card"], 3.0)
+    s = Svg(CW, H + 12, f'{a["title"]}, {a["issuer"]}, {a["date"]}')
+    s.add(f'<g transform="translate({left} 0)">')
+    card(s, w, H, 16)
+    s.add(f'<circle cx="34" cy="38" r="5" fill="{col}"/>')
+    eyebrow(s, 48, 43, f'certified · {a["date"]}', C["t3"], size=11.5)
+    for j, ln in enumerate(wrap("geist_sb", a["title"], 16.5, w - 56, 2)):
+        s.add(s.t("geist_sb", ln, 28, 78 + j * 22, 16.5, C["t1"], tracking=-0.2))
+    s.add(s.t("geist", a["issuer"], 28, H - 24, 13, C["t2"]))
+    eyebrow(s, w - 44, H - 24, "verify", C["cyan"], anchor="end", size=11.5)
+    s.add(arrow(w - 30, H - 28.5, 8, C["cyan"], 1.6))
+    s.add("</g>")
+    return s.render()
+
+
+def footer(m):
+    H = 112
+    s = Svg(W, H, "Thanks for visiting")
+    card(s, W, H, 16)
+    eyebrow(s, W / 2, 48, "thanks for visiting", anchor="middle")
+    end = W / 2 + tw("gmono_md", "THANKS FOR VISITING", 13.5, CAPS) / 2 + 6
+    s.add(rect(end, 37, 8, 14, 1, C["cyan"], extra=' style="animation:blink 1.1s steps(1) infinite"'))
+    s.add(s.t("geist", m.c.get("footer", ""), W / 2, 80, 14.5, C["t2"], anchor="middle"))
+    return s.render()
+
+
+def build(d, c):
+    m = model(d, c)
+    cards = {"hero": hero(m), "toolkit": toolkit(m), "missions": missions_head(m), "career": career(m), "footer": footer(m)}
+    for i, mi in enumerate(m.missions, 1):
+        cards[f"mission-{i}"] = mission(mi, i)
+    for i, a in enumerate(m.achievements, 1):
+        cards[f"cert-{i}"] = cert(a, i, len(m.achievements))
+    for i, it in enumerate(m.contact):
+        cards[f"btn-{i}"] = button(it, i == 0)
+
+    def img(name, alt, attr='width="100%"'):
+        return f'<img src="./{ASSET_DIR}/{name}.svg" alt="{esc(alt)}" {attr}>'
+
+    md = [header_comment(NAME), img("hero", f"{m.name}, {m.cls}"), ""]
+    h = 'height="40"'
+    md += ['<p align="center">', "  " + "&nbsp;\n  ".join(
+        f'<a href="{esc(it["url"])}">{img(f"btn-{i}", it["label"], h)}</a>' for i, it in enumerate(m.contact)), "</p>", ""]
+    md += [c.get("about_short") or about_md(c), "", img("toolkit", "Toolkit"), "", img("missions", "Featured work"), ""]
+    md += [f'<a href="{esc(mi["url"])}">{img(f"mission-{i}", mi["title"])}</a>' for i, mi in enumerate(m.missions, 1)]
+    md += ["", img("career", "Career"), ""]
+    if m.achievements:
+        wattr = f'width="{100 / len(m.achievements):.3f}%"'
+        md.append("<p>" + "".join(f'<a href="{esc(a["url"])}">{img(f"cert-{i}", a["title"], wattr)}</a>'
+                                  for i, a in enumerate(m.achievements, 1)) + "</p>")
+        md.append("")
+    md += [img("footer", "Thanks for visiting"), "", gallery_line(m, NAME), ""]
+    return {k: {"": v} for k, v in cards.items()}, "\n".join(md)
