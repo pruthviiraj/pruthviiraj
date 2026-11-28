@@ -1,0 +1,527 @@
+{
+  "design": "midnight",
+  "username": "pruthviiraj",
+  "display_name": "Pruthvi Raj Pudi",
+  "role": "Data Analyst",
+  "focus": "Analytics Engineering",
+  "tagline": "If a number doesn't add up, I want to know why before anyone else does.",
+  "status": "Open to analyst & analytics engineering roles",
+  "avatar_style": "auto",
+  "game_title": "QUERY RUN",
+  "game_caption": "the ship flies my real contribution grid and collects every busy day",
+  "hud": [
+    "score",
+    "streak",
+    "best",
+    "repos"
+  ],
+  "powerups": [
+    {
+      "name": "SQL",
+      "pixel": "db",
+      "color": "amber"
+    },
+    {
+      "name": "Python",
+      "pixel": "code",
+      "color": "cyan"
+    },
+    {
+      "name": "Power BI",
+      "pixel": "chart",
+      "color": "pink"
+    },
+    {
+      "name": "Excel",
+      "pixel": "grid",
+      "color": "mint"
+    },
+    {
+      "name": "ETL",
+      "pixel": "flow",
+      "color": "violet"
+    },
+    {
+      "name": "Databricks",
+      "pixel": "cloud",
+      "color": "cyan"
+    }
+  ],
+  "player": {
+    "class": "Data Analyst",
+    "tagline": "If a number doesn't add up, I want to know why before anyone else does.",
+    "attributes": [
+      [
+        "XP",
+        "Amazon · Accenture · 2019–22"
+      ],
+      [
+        "EDU",
+        "M.S. Data Science · GPA 3.79"
+      ],
+      [
+        "BASE",
+        "Jersey City, NJ"
+      ]
+    ]
+  },
+  "about": [
+    "My path's a bit unusual. I started in aeronautical engineering, spent a few years in operations at **Amazon** and **Accenture**, then did my **M.S. in Data Science** at Pace (3.79 GPA). Ops is where I learned where data breaks and why reports lie.",
+    "Now I build the reporting and pipelines that make data workflows actually reliable: **SQL, Python, Power BI and Excel** day to day, and **dbt, Snowflake and Airflow** on the pipeline side.",
+    "Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles. Available now."
+  ],
+  "contact": [
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/pruthvirajpudi/"
+    },
+    {
+      "label": "Portfolio",
+      "icon": "notion",
+      "url": "https://pruthvirajpudi.notion.site/pruthvi-raj-pudi"
+    },
+    {
+      "label": "Email",
+      "icon": "gmail",
+      "url": "mailto:pruthvirajpudi@gmail.com"
+    },
+    {
+      "label": "Resume",
+      "pixel": "doc",
+      "url": "https://drive.google.com/file/d/1ddtBSydSnBSY5J0S1imE7lCA2Pk70Cj4/view?usp=sharing"
+    }
+  ],
+  "missions": [
+    {
+      "title": "CRM & ERP Sales Data Warehouse",
+      "summary": "Built a SQL Server warehouse from scratch: Bronze, Silver and Gold layers that pull CRM and ERP data into one star schema, with quality checks at every layer so the joins hold up.",
+      "repo": "crm-and-erp-sales-data-warehouse-project",
+      "url": "https://github.com/pruthviiraj/crm-and-erp-sales-data-warehouse-project",
+      "stack": [
+        "SQL Server",
+        "T-SQL",
+        "Data Modeling",
+        "ETL"
+      ],
+      "status": "cleared",
+      "pixel": "db",
+      "category": "Data engineering",
+      "metric": "3 layers",
+      "metric_label": "Bronze, Silver, Gold. CRM and ERP data in one place."
+    },
+    {
+      "title": "Olist Marketplace Data Pipeline",
+      "summary": "An ELT pipeline for 99,441 marketplace orders: Python to Azure Blob Storage, then Snowflake and dbt, with 135 checks passing. Findings and dashboards are next.",
+      "repo": "olist-marketplace-pipeline",
+      "url": "https://github.com/pruthviiraj/olist-marketplace-pipeline",
+      "stack": [
+        "Python",
+        "Azure Blob",
+        "Snowflake",
+        "dbt"
+      ],
+      "status": "in progress",
+      "pixel": "flow",
+      "category": "Data engineering",
+      "metric": "99,441",
+      "metric_label": "orders through Python, Azure, Snowflake and dbt"
+    },
+    {
+      "title": "Workforce Analytics · Atlas Labs",
+      "summary": "A 4-page Power BI dashboard on 1,470 employees. Attrition was 16.1%, overtime was the main driver, and Sales Reps and Recruiters were the highest-risk roles.",
+      "url": "https://app.powerbi.com/view?r=eyJrIjoiMmQxMTk5YTktNzg4Yy00N2VkLTk5MDItNjg1MjU0NDIzMzliIiwidCI6ImIyN2RhZWIzLThjZmUtNDFiNi1iYTNhLWY1MzRhNGMzN2ZhNCJ9",
+      "link_label": "Live dashboard",
+      "stack": [
+        "Power BI",
+        "DAX",
+        "Power Query",
+        "Data Modeling"
+      ],
+      "status": "cleared",
+      "pixel": "chart",
+      "category": "Analytics · Power BI",
+      "metric": "16.1%",
+      "metric_label": "attrition across 1,470 employees, driven by overtime"
+    },
+    {
+      "title": "Sales & Financial Analysis · AtliQ Hardwares",
+      "summary": "8 Excel reports on $598.9M of revenue across 23 markets. Found a 9.2% miss against target, gross margin sliding from 41.4% to 36.4%, and room to grow in New Zealand, Japan and the UK.",
+      "repo": "Excel-Projects",
+      "url": "https://github.com/pruthviiraj/Excel-Projects",
+      "stack": [
+        "Excel",
+        "Power Query",
+        "Power Pivot",
+        "DAX"
+      ],
+      "status": "cleared",
+      "pixel": "grid",
+      "category": "Analytics · Excel",
+      "metric": "$598.9M",
+      "metric_label": "revenue across 23 markets, 9.2% below target"
+    },
+    {
+      "title": "Customer Churn Analysis · Telecom",
+      "summary": "Split 6,687 telecom customers by age, data usage, plan and region. Churn was 26.86%, pricing was the top reason at 38%, and each segment got its own retention plan.",
+      "repo": "Excel-Projects",
+      "url": "https://github.com/pruthviiraj/Excel-Projects/tree/main/Customer%20Churn%20Analysis",
+      "stack": [
+        "Excel",
+        "Power Query",
+        "KPI Design",
+        "Data Validation"
+      ],
+      "status": "cleared",
+      "pixel": "grid",
+      "category": "Analytics · Excel",
+      "metric": "26.86%",
+      "metric_label": "churn across 6,687 customers, pricing the top reason"
+    }
+  ],
+  "campaign": [
+    {
+      "when": "Now",
+      "title": "Data Engineering Bootcamp",
+      "org": "7-month program · exp. Nov 2026",
+      "status": "in progress",
+      "pixel": "book",
+      "note": "Going deeper on the pipeline side: SQL pipelines, ETL, dbt, Airflow, cloud storage and data modeling.",
+      "start": "2026-05",
+      "end": "2026-11"
+    },
+    {
+      "when": "2025–26",
+      "title": "Data Science Team Assistant",
+      "org": "Village Book Builders · volunteer",
+      "status": "cleared",
+      "pixel": "chart",
+      "note": "Kept the weekly program reports running in Google Sheets, built a Looker Studio dashboard and automated the report schedule with Apps Script. Small org, real problems, no hand-holding.",
+      "start": "2025-09",
+      "end": "2026-03"
+    },
+    {
+      "when": "2023–24",
+      "title": "M.S. Data Science",
+      "org": "Pace University",
+      "status": "cleared",
+      "pixel": "cap",
+      "note": "3.79 GPA. Machine learning, statistical modeling, big data analytics, data mining and scalable databases.",
+      "start": "2023-01",
+      "end": "2024-12"
+    },
+    {
+      "when": "2021–22",
+      "title": "Operations Support Associate",
+      "org": "Amazon",
+      "status": "cleared",
+      "pixel": "brief",
+      "note": "Handled 80–90 HR cases a day in Salesforce. My Excel tracking helped cut escalations by about 20%, and I watched QuickSight dashboards to keep SLA compliance at 99%.",
+      "start": "2021-10",
+      "end": "2022-07"
+    },
+    {
+      "when": "2019–21",
+      "title": "Process Associate, Operations",
+      "org": "Accenture",
+      "status": "cleared",
+      "pixel": "brief",
+      "note": "Verified identity records at 98%+ accuracy using SQL lookups, moved up to quality auditor, and trained 20+ associates on our Excel reporting.",
+      "start": "2019-10",
+      "end": "2021-10"
+    },
+    {
+      "when": "2015–19",
+      "title": "B.Tech, Aeronautical Engineering",
+      "org": "MLR Institute of Technology",
+      "status": "cleared",
+      "pixel": "cap",
+      "note": "Where the systems thinking started.",
+      "start": "2015-08",
+      "end": "2019-09"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Google Data Analytics Professional Certificate",
+      "issuer": "Google · Coursera",
+      "date": "2024",
+      "url": "https://www.credly.com/badges/188bc3e1-7636-4d84-91b7-e0ecd65bc4f7/public_url"
+    },
+    {
+      "title": "Data Analysis in Excel: Power Tools",
+      "issuer": "DataCamp",
+      "date": "Sep 2025",
+      "url": "https://www.datacamp.com/completed/statement-of-accomplishment/track/61c4f9f43402bcc85b43e18e9667f0c1781c7f78"
+    },
+    {
+      "title": "Databricks Fundamentals",
+      "issuer": "Databricks",
+      "date": "Nov 2025",
+      "url": "https://credentials.databricks.com/8b0d5de3-0b47-41e3-855f-abe7e3166b37"
+    }
+  ],
+  "achievements_next": "dbt Fundamentals",
+  "quests": [
+    {
+      "title": "Data Engineering Bootcamp",
+      "stack": "dbt · Airflow · ETL · exp. Nov 2026",
+      "status": "in progress"
+    },
+    {
+      "title": "Olist: findings and dashboards",
+      "stack": "SQL · dbt · Power BI",
+      "status": "in progress"
+    },
+    {
+      "title": "dbt Fundamentals certification",
+      "stack": "dbt Core",
+      "status": "planned"
+    },
+    {
+      "title": "Azure Fundamentals (AZ-900)",
+      "stack": "Microsoft Azure",
+      "status": "planned"
+    },
+    {
+      "title": "Daily SQL practice",
+      "stack": "HackerRank · LeetCode",
+      "status": "ongoing"
+    }
+  ],
+  "inventory": [
+    {
+      "group": "Languages & databases",
+      "pixel": "db",
+      "color": "amber",
+      "items": [
+        {
+          "name": "SQL",
+          "level": "advanced",
+          "glyph": "db"
+        },
+        {
+          "name": "T-SQL",
+          "level": "advanced",
+          "glyph": "code"
+        },
+        {
+          "name": "Python",
+          "level": "advanced",
+          "icon": "python"
+        },
+        {
+          "name": "Sheets & Apps Script",
+          "level": "advanced",
+          "icon": "googlesheets"
+        },
+        {
+          "name": "Pandas",
+          "level": "intermediate",
+          "icon": "pandas"
+        },
+        {
+          "name": "NumPy",
+          "level": "intermediate",
+          "icon": "numpy"
+        },
+        {
+          "name": "MySQL",
+          "level": "intermediate",
+          "icon": "mysql"
+        },
+        {
+          "name": "PostgreSQL",
+          "level": "intermediate",
+          "icon": "postgresql"
+        }
+      ]
+    },
+    {
+      "group": "BI & visualization",
+      "pixel": "chart",
+      "color": "pink",
+      "items": [
+        {
+          "name": "Power BI",
+          "level": "advanced",
+          "glyph": "bars"
+        },
+        {
+          "name": "Excel",
+          "level": "advanced",
+          "glyph": "grid"
+        },
+        {
+          "name": "Amazon QuickSight",
+          "level": "intermediate",
+          "icon": "amazonwebservices"
+        },
+        {
+          "name": "Salesforce",
+          "level": "intermediate",
+          "icon": "salesforce"
+        },
+        {
+          "name": "Tableau",
+          "level": "learning",
+          "icon": "tableau"
+        }
+      ]
+    },
+    {
+      "group": "Data engineering",
+      "pixel": "flow",
+      "color": "violet",
+      "items": [
+        {
+          "name": "ETL",
+          "level": "advanced",
+          "glyph": "flow"
+        },
+        {
+          "name": "Data cleaning & validation",
+          "level": "advanced",
+          "glyph": "check"
+        },
+        {
+          "name": "Data modeling",
+          "level": "intermediate",
+          "glyph": "schema"
+        },
+        {
+          "name": "Databricks",
+          "level": "intermediate",
+          "icon": "databricks"
+        },
+        {
+          "name": "Git",
+          "level": "intermediate",
+          "icon": "git"
+        },
+        {
+          "name": "AWS S3",
+          "level": "learning",
+          "icon": "amazons3"
+        },
+        {
+          "name": "PySpark",
+          "level": "learning",
+          "icon": "apachespark"
+        }
+      ]
+    },
+    {
+      "group": "Also equipped",
+      "pixel": "gear",
+      "color": "grey",
+      "items": [
+        {
+          "name": "DAX",
+          "glyph": "sigma"
+        },
+        {
+          "name": "Power Query",
+          "glyph": "funnel"
+        },
+        {
+          "name": "Power Pivot",
+          "glyph": "pivot"
+        },
+        {
+          "name": "Looker Studio",
+          "icon": "looker"
+        },
+        {
+          "name": "Snowflake",
+          "icon": "snowflake"
+        },
+        {
+          "name": "dbt",
+          "icon": "dbt"
+        },
+        {
+          "name": "Azure Blob",
+          "glyph": "cloud"
+        },
+        {
+          "name": "Jira",
+          "icon": "jira"
+        },
+        {
+          "name": "Monday.com",
+          "glyph": "board"
+        },
+        {
+          "name": "ChatGPT",
+          "icon": "openai"
+        },
+        {
+          "name": "Claude",
+          "icon": "claude"
+        }
+      ]
+    }
+  ],
+  "projects": {
+    "source": "pinned",
+    "count": 4
+  },
+  "stack": [
+    {
+      "group": "Query",
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "icon": "postgresql"
+        },
+        {
+          "name": "MySQL",
+          "icon": "mysql"
+        },
+        {
+          "name": "Databricks",
+          "icon": "databricks"
+        }
+      ]
+    },
+    {
+      "group": "Code",
+      "items": [
+        {
+          "name": "Python",
+          "icon": "python"
+        },
+        {
+          "name": "Pandas",
+          "icon": "pandas"
+        },
+        {
+          "name": "dbt",
+          "icon": "dbt"
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        {
+          "name": "Git",
+          "icon": "git"
+        },
+        {
+          "name": "Jira",
+          "icon": "jira"
+        },
+        {
+          "name": "Notion",
+          "icon": "notion"
+        }
+      ]
+    }
+  ],
+  "footer": "Open to analyst and analytics engineering roles. Available now.",
+  "show_views": true,
+  "now": "Data Engineering bootcamp · dbt and Airflow · wrapping up Nov 2026",
+  "about_short": "My path's a bit unusual. I started in aeronautical engineering, spent a few years in operations at **Amazon** and **Accenture**, then did my **M.S. in Data Science** at Pace (3.79 GPA). Ops is where I learned where data breaks and why reports lie.\n\nNow I build the reporting and pipelines that make data workflows actually reliable: **SQL, Python, Power BI and Excel** day to day, and **dbt, Snowflake and Airflow** on the pipeline side. Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles. Available now."
+}
