@@ -73,11 +73,11 @@ CSS = (PULSE_CSS +
        "@keyframes trace{from{stroke-dashoffset:var(--L)}}")
 
 
-def odometer(s, key, text, x, y, size, fill, delay=0.2, step=0.07, ident="o"):
+def odometer(s, key, text, x, y, size, fill, delay=0.2, step=0.07, ident="o", tracking=0.0):
     """Draw a number whose digits roll up from 0 to their value once. The resting state (no animation)
     is the final number; non-digits stay still. Returns the end x."""
     lh = size * 1.2
-    total = sum(tw(key, ch, size) for ch in text)
+    total = sum(tw(key, ch, size) + tracking for ch in text)
     s.defs.append(f'<clipPath id="od-{ident}"><rect x="{x - 4:.1f}" y="{y - size * 0.86:.1f}" width="{total + 8:.1f}" '
                   f'height="{size * 1.08:.1f}"/></clipPath>')
     parts, xx, k = [], x, 0
@@ -94,7 +94,7 @@ def odometer(s, key, text, x, y, size, fill, delay=0.2, step=0.07, ident="o"):
             k += 1
         else:
             parts.append(s.t(key, ch, xx, y, size, fill))
-        xx += w
+        xx += w + tracking
     s.add(f'<g clip-path="url(#od-{ident})">{"".join(parts)}</g>')
     return xx
 

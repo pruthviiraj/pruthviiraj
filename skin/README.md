@@ -27,7 +27,7 @@ git add README.md assets/cards && git commit -m "Update README" && git push
 | Field | Used for |
 |---|---|
 | `display_name`, `player.class`, `tagline` | Hero. `roles` is the typing line; `core_stack` is the chip row. |
-| `impact` | The four scoreboard tiles: `value`, `label`, `source`. |
+| `impact` | The four scoreboard tiles: `value`, `label`, `source`. Optional: `viz` (a small chart: `{"ring": 0.98}`, `{"bars": [1, 0.8]}` or `{"dots": 20}`), `suffix` (e.g. `/ 4.0`) and `accent` (`yellow` highlights the tile). |
 | `player.attributes` | `BASE` is shown as the location. |
 | `about_short` | The About card. `**bold**` words are highlighted; the closing "Open to … roles" sentence is shown as pills from `roles` instead. The full text is also the image's alt text. |
 | `contact` | Buttons. `icon` is a Simple Icons slug, `glyph` a drawn mark (e.g. `globe`). |
@@ -36,4 +36,4 @@ git add README.md assets/cards && git commit -m "Update README" && git push
 | `campaign` | Career, newest first: `when`, `title`, `org`, `status`. |
 | `achievements` | Certifications, each linking to its credential. |
 
-Fonts: Geist, Geist Mono (SIL OFL 1.1). Icons: Simple Icons (CC0).
+Fonts: Inter, Geist Mono (SIL OFL 1.1). Icons: Simple Icons (CC0).

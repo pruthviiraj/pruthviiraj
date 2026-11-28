@@ -588,22 +588,41 @@
     {
       "value": "98%+",
       "label": "accuracy on identity-verification QA",
-      "source": "Accenture"
+      "source": "Accenture",
+      "viz": {
+        "ring": 0.98,
+        "color": "green"
+      }
     },
     {
       "value": "~20%",
       "label": "fewer escalations from my Excel case tracking",
-      "source": "Amazon"
+      "source": "Amazon",
+      "viz": {
+        "bars": [
+          1.0,
+          0.8
+        ]
+      }
     },
     {
       "value": "20+",
       "label": "associates trained on our reporting standard",
-      "source": "Accenture"
+      "source": "Accenture",
+      "viz": {
+        "dots": 20
+      }
     },
     {
       "value": "3.79",
       "label": "GPA, M.S. in Data Science",
-      "source": "Pace University"
+      "source": "Pace University",
+      "viz": {
+        "ring": 0.9475,
+        "color": "yellow"
+      },
+      "suffix": "/ 4.0",
+      "accent": "yellow"
     }
   ],
   "core_stack": [
