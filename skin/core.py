@@ -112,9 +112,9 @@ def font_b64(key, chars):
         opts.layout_features = ["kern", "liga", "tnum", "pnum"]
         opts.name_IDs = ["*"]
         opts.notdef_outline = True
-        f = TTFont(SKIN / "fonts" / FONT_FILES[key][0])
+        f = TTFont(SKIN / "fonts" / FONT_FILES[key][0], recalcTimestamp=False)   # same bytes every run
         sub = subset.Subsetter(opts)
-        sub.populate(text="".join(chars) + " ")
+        sub.populate(text="".join(sorted(chars)) + " ")
         sub.subset(f)
         f.flavor = "woff2"
         buf = io.BytesIO()

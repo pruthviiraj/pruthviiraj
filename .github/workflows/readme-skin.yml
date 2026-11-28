@@ -1,5 +1,6 @@
-# Redraws the README cards and every skin in skins/ from live GitHub data once a day,
-# and whenever skin.json or the generator changes.
+# Redraws the README cards once a day from skin.json plus the public contribution calendar, which adds
+# the activity heatmap. Free on a public repo. If a run can't fetch the data, it fails without committing
+# and the README keeps its last good version.
 name: Refresh README
 
 on:
@@ -31,7 +32,7 @@ jobs:
       - run: pip install "fonttools>=4.50" brotli
 
       - name: Render cards
-        run: python skin/build.py --gallery
+        run: python skin/build.py
         env:
           # Optional: add a README_TOKEN secret (classic PAT, read:user) to count private contributions.
           GITHUB_TOKEN: ${{ secrets.README_TOKEN || github.token }}
@@ -40,7 +41,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets skins
+          git add README.md assets/cards
           git diff --cached --quiet && exit 0
           git commit -m "Refresh README cards"
           git push
