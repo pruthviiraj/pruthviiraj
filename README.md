@@ -24,8 +24,6 @@ Now I build the reporting and pipelines that make data workflows actually reliab
 <a href="https://github.com/pruthviiraj/Excel-Projects"><img src="./assets/cards/mission-4.svg" alt="Sales &amp; Financial Analysis · AtliQ Hardwares" width="100%"></a>
 <a href="https://github.com/pruthviiraj/Excel-Projects/tree/main/Customer%20Churn%20Analysis"><img src="./assets/cards/mission-5.svg" alt="Customer Churn Analysis · Telecom" width="100%"></a>
 
-<img src="./assets/cards/activity.svg" alt="Contribution activity, last 12 months" width="100%">
-
 <img src="./assets/cards/career.svg" alt="Career" width="100%">
 
 <p><a href="https://www.credly.com/badges/188bc3e1-7636-4d84-91b7-e0ecd65bc4f7/public_url"><img src="./assets/cards/cert-1.svg" alt="Google Data Analytics Professional Certificate" width="33.333%"></a><a href="https://www.datacamp.com/completed/statement-of-accomplishment/track/61c4f9f43402bcc85b43e18e9667f0c1781c7f78"><img src="./assets/cards/cert-2.svg" alt="Data Analysis in Excel: Power Tools" width="33.333%"></a><a href="https://credentials.databricks.com/8b0d5de3-0b47-41e3-855f-abe7e3166b37"><img src="./assets/cards/cert-3.svg" alt="Databricks Fundamentals" width="33.333%"></a></p>
