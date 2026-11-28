@@ -1,0 +1,90 @@
+{
+  "design": "arcade",
+  "username": "pruthviiraj",
+  "display_name": "Pruthvi Raj Pudi",
+  "role": "Data Analyst",
+  "focus": "Analytics Engineering",
+  "tagline": "I make data honest and reports reliable.",
+  "status": "Open to work",
+  "avatar_style": "auto",
+
+  "game_title": "QUERY RUN",
+  "game_caption": "the ship flies my real contribution grid and collects every busy day",
+  "hud": ["score", "streak", "best", "repos"],
+  "powerups": [
+    { "name": "SQL",       "pixel": "db",    "color": "amber" },
+    { "name": "Power BI",  "pixel": "chart", "color": "pink" },
+    { "name": "Excel",     "pixel": "grid",  "color": "mint" },
+    { "name": "Python",    "pixel": "code",  "color": "cyan" },
+    { "name": "Snowflake", "pixel": "cloud", "color": "cyan" },
+    { "name": "dbt",       "pixel": "flow",  "color": "violet" }
+  ],
+
+  "player": {
+    "class": "Data Analyst · M.S. Data Science",
+    "tagline": "I make data honest and reports reliable. If a number doesn't add up, I want to know why before anyone else does.",
+    "attributes": [
+      ["XP",   "3+ yrs ops · Amazon, Accenture"],
+      ["EDU",  "M.S. Data Science · GPA 3.79"],
+      ["BASE", "Jersey City, NJ"]
+    ]
+  },
+
+  "about": [
+    "**Data Analyst** with an **M.S. in Data Science** from Pace University (GPA 3.79) and 3+ years in operations at **Amazon** and **Accenture**: SLA tracking, case management and data-quality auditing. That work taught me where data breaks and why reports lie.",
+    "I build with **SQL, Power BI (DAX), Excel (Power Query, Power Pivot) and Python**, and lately **Snowflake and dbt**. Open to **Data Analyst, Business Analyst and Operations Analyst** roles."
+  ],
+
+  "contact": [
+    { "label": "LinkedIn",  "icon": "linkedin", "url": "https://www.linkedin.com/in/pruthvirajpudi" },
+    { "label": "Portfolio", "icon": "notion",   "url": "https://pruthvirajpudi.notion.site/pruthvi-raj-pudi" },
+    { "label": "Email",     "icon": "gmail",    "url": "mailto:pruthvirajpudi@gmail.com" },
+    { "label": "Resume",    "pixel": "doc",     "url": "https://github.com/pruthviiraj/pruthviiraj/blob/main/assets/PruthviRajPudiResume.pdf" }
+  ],
+
+  "missions": [
+    { "title": "Olist Marketplace Data Pipeline",
+      "summary": "ELT on 99,441 orders: Python to Azure Blob Storage, Snowflake and dbt, with 135 passing checks.",
+      "repo": "olist-marketplace-pipeline", "url": "https://github.com/pruthviiraj/olist-marketplace-pipeline",
+      "stack": ["Python", "Azure Blob", "Snowflake", "dbt"], "status": "in progress", "pixel": "flow" },
+    { "title": "CRM & ERP Sales Data Warehouse",
+      "summary": "Medallion warehouse in SQL Server: Bronze to Silver to Gold, with T-SQL procedures and quality checks at every layer.",
+      "repo": "crm-and-erp-sales-data-warehouse-project", "url": "https://github.com/pruthviiraj/crm-and-erp-sales-data-warehouse-project",
+      "stack": ["SQL Server", "T-SQL", "Star Schema", "ETL"], "status": "cleared", "pixel": "db" },
+    { "title": "Workforce Analytics · Atlas Labs",
+      "summary": "4-page Power BI dashboard on 1,470 employees: 16.1% attrition, overtime the main driver, Sales Reps at 40%.",
+      "url": "https://app.powerbi.com/view?r=eyJrIjoiMmQxMTk5YTktNzg4Yy00N2VkLTk5MDItNjg1MjU0NDIzMzliIiwidCI6ImIyN2RhZWIzLThjZmUtNDFiNi1iYTNhLWY1MzRhNGMzN2ZhNCJ9",
+      "link_label": "Live dashboard", "stack": ["Power BI", "DAX", "Star Schema"], "status": "cleared", "pixel": "chart" },
+    { "title": "Sales & Financial Analysis · AtliQ Hardwares",
+      "summary": "8 Excel reports across 23 markets; surfaced a $54.9M target miss and gross margin falling from 41.4% to 36.4%.",
+      "repo": "Excel-Projects", "url": "https://github.com/pruthviiraj/Excel-Projects",
+      "stack": ["Excel", "Power Query", "Power Pivot", "DAX"], "status": "cleared", "pixel": "grid" }
+  ],
+
+  "quests": [
+    { "title": "Data Engineering Bootcamp",      "stack": "dbt · Airflow · ETL",   "status": "in progress" },
+    { "title": "Azure Fundamentals (AZ-900)",    "stack": "Microsoft Azure",       "status": "planned" },
+    { "title": "dbt Fundamentals certification", "stack": "dbt Core",              "status": "planned" },
+    { "title": "Daily SQL practice",             "stack": "HackerRank · LeetCode", "status": "ongoing" }
+  ],
+
+  "inventory": [
+    { "group": "Query & databases", "pixel": "db",    "color": "amber",  "items": ["SQL Server", "PostgreSQL", "MySQL", "T-SQL"] },
+    { "group": "BI & visualization", "pixel": "chart", "color": "pink",   "items": ["Power BI", "DAX", "Looker Studio", "Amazon QuickSight"] },
+    { "group": "Spreadsheets",      "pixel": "grid",  "color": "mint",   "items": ["Excel", "Power Query", "Power Pivot", "Google Sheets"] },
+    { "group": "Programming",       "pixel": "code",  "color": "cyan",   "items": ["Python", "Pandas", "NumPy"] },
+    { "group": "Data engineering",  "pixel": "flow",  "color": "violet", "items": ["Snowflake", "dbt", "Azure Blob Storage"] },
+    { "group": "Tools",             "pixel": "gear",  "color": "grey",   "items": ["Git", "VS Code", "Jira", "Salesforce", "Monday.com"] },
+    { "group": "AI",                "pixel": "spark", "color": "amber",  "items": ["ChatGPT", "Claude"] }
+  ],
+
+  "projects": { "source": "pinned", "count": 4 },
+  "stack": [
+    { "group": "Query", "items": [ { "name": "PostgreSQL", "icon": "postgresql" }, { "name": "MySQL", "icon": "mysql" }, { "name": "Snowflake", "icon": "snowflake" } ] },
+    { "group": "Code",  "items": [ { "name": "Python", "icon": "python" }, { "name": "Pandas", "icon": "pandas" }, { "name": "dbt", "icon": "dbt" } ] },
+    { "group": "Tools", "items": [ { "name": "Git", "icon": "git" }, { "name": "Jira", "icon": "jira" }, { "name": "Notion", "icon": "notion" } ] }
+  ],
+
+  "footer": "Seeking Data Analyst, Business Analyst and Operations Analyst roles.",
+  "show_views": true
+}
