@@ -24,6 +24,7 @@ The first run replaces the sample cards with your avatar, contribution calendar,
 |---|---|
 | `design` | `arcade`, `editorial`, `studio` or `instrument`. |
 | `missions`, `quests`, `inventory`, `powerups`, `player`, `hud` | Arcade only: featured projects, now-playing list, grouped toolkit, the six chips on the game card, the player card and the four HUD tiles (`score`, `streak`, `best`, `active`, `repos`, `stars`, `followers`). |
+| `campaign`, `achievements`, `achievements_next` | Arcade only: career stages (newest first; `status` cleared / in progress), certification badges (each links to its credential), and the next one in the queue. Inventory items take an optional `level`: `advanced`, `intermediate` or `learning`. |
 | `username` | Leave blank in Actions (it uses the repo owner). Set it to build locally. |
 | `display_name` | Overrides your GitHub name. Blank = GitHub name. |
 | `role`, `focus` | e.g. `Data Engineer`, `Analytics & BI`. |

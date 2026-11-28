@@ -36,6 +36,10 @@ PIXEL = {
     "star":   ["...#....", "...#....", "#######.", ".#####..", "..###...", ".##.##..", ".#...#..", "........"],
     "play":   ["#.......", "##......", "###.....", "####....", "###.....", "##......", "#.......", "........"],
     "target": ["##....##", "#......#", "........", "...##...", "...##...", "........", "#......#", "##....##"],
+    "medal":  ["#......#", ".#....#.", "..#..#..", "..####..", ".######.", ".##..##.", ".######.", "..####.."],
+    "brief":  ["..####..", "..#..#..", "########", "#......#", "###..###", "#......#", "########", "........"],
+    "cap":    ["...##...", ".######.", "########", ".######.", "..#..#..", "..####.#", "......#.", "......#."],
+    "book":   ["###.###.", "#..#..#.", "#..#..#.", "#..#..#.", "#..#..#.", "###.###.", "...#....", "........"],
 }
 SHIP = ["....##......", "....###.....", "##..#####...", "###########.", "############",
         "###########.", "##..#####...", "....###.....", "....##......"]
@@ -384,35 +388,123 @@ def quests(c):
     return s.render()
 
 
+LEVELS = {"advanced": 3, "intermediate": 2, "learning": 1}
+
+
+def pips(s, x, y, n, col):
+    """Three item-level pips: filled = level."""
+    for k in range(3):
+        s.add(rect(x + k * 9, y, 6, 6, 1, col if k < n else "none", col, 1.2,
+                   '' if k < n else ' stroke-opacity="0.5"'))
+    return 3 * 9 - 3
+
+
 def inventory(c):
     groups = c.get("inventory", [])
     W, ch, gap, x0 = 1200, 42, 10, 300
+    items = lambda g: [it if isinstance(it, dict) else {"name": it} for it in g["items"]]
     layout, y = [], 112
     for g in groups:
         xx, gy, chips = x0, y, []
-        for it in g["items"]:
-            w = 14 + 18 + 10 + tw("gmono_md", it, 14) + 16
+        for it in items(g):
+            lvl = LEVELS.get((it.get("level") or "").lower(), 0)
+            w = 14 + 18 + 10 + tw("gmono_md", it["name"], 14) + (14 + 24 if lvl else 0) + 16
             if xx + w > W - 44 and xx > x0:
                 xx, y = x0, y + ch + gap
-            chips.append((xx, y, w, it))
+            chips.append((xx, y, w, it, lvl))
             xx += w + gap
         layout.append((g, gy, chips))
         y += ch + 30
     H = y + 6
-    s = Svg(W, H, "Inventory: " + "; ".join(f'{g["group"]}: {", ".join(g["items"])}' for g in groups))
+    s = Svg(W, H, "Inventory: " + "; ".join(
+        f'{g["group"]}: ' + ", ".join(f'{it["name"]}' + (f' ({it["level"]})' if it.get("level") else "")
+                                      for it in items(g)) for g in groups))
     frame(s, W, H, stars=30, seed=77)
     header(s, 44, 66, "INVENTORY", "· toolkit", W)
+    if any(it.get("level") for g in groups for it in items(g)):
+        lx = W - 44
+        for lab, n in (("LEARNING", 1), ("INTERMEDIATE", 2), ("ADVANCED", 3)):
+            lx -= tw("gmono_md", lab, 11, 1.4)
+            s.add(s.t("gmono_md", lab, lx, 65, 11, C["text3"], tracking=1.4))
+            lx -= 8 + 24
+            pips(s, lx, 57, n, C["text2"])
+            lx -= 22
     for gi, (g, gy, chips) in enumerate(layout):
         col = COLORS.get(g.get("color", "amber"), C["amber"])
         if gi:
             s.add(line(44, gy - 15, W - 44, gy - 15, C["line"]))
         s.add(px(g.get("pixel", "code"), 44, gy + 11, 2.5, col))
         s.add(s.t("gmono_md", g["group"].upper(), 76, gy + 26, 12, C["text2"], tracking=2))
-        for xx, yy, w, it in chips:
+        for xx, yy, w, it, lvl in chips:
             s.add(f'<path d="{notch(xx, yy, w, ch, 5)}" fill="{col}" fill-opacity="0.08" stroke="{col}" '
                   f'stroke-opacity="0.55"/>')
             s.add(px(g.get("pixel", "code"), xx + 14, yy + 12, 2.25, col))
-            s.add(s.t("gmono_md", it, xx + 42, yy + 26, 14, C["text"]))
+            s.add(s.t("gmono_md", it["name"], xx + 42, yy + 26, 14, C["text"]))
+            if lvl:
+                pips(s, xx + 42 + tw("gmono_md", it["name"], 14) + 14, yy + 18, lvl, col)
+    return s.render()
+
+
+def campaign(c):
+    """Career as game stages, newest first."""
+    stages = c.get("campaign", [])
+    W, row = 1200, 104
+    H = 106 + row * len(stages) + 12
+    s = Svg(W, H, "Campaign: " + "; ".join(f'{st["when"]} {st["title"]}, {st["org"]}' for st in stages))
+    frame(s, W, H, stars=36, seed=63)
+    header(s, 44, 66, "CAMPAIGN", "· career log", W)
+    total = len(stages)
+    rail_x = 150
+    for i, st in enumerate(stages):
+        y = 100 + i * row
+        n = total - i
+        label, col = STATUS.get(st.get("status", "cleared").lower(), STATUS["cleared"])
+        if i < total - 1:
+            s.add(line(rail_x, y + 34, rail_x, y + row + 10, C["line2"], 2, extra=' stroke-dasharray="3 5"'))
+        s.add(s.t("pixel", f"LV{n:02d}", 44, y + 32, 13, col))
+        s.add(s.t("gmono", truncate("gmono", st["when"].upper(), 12, rail_x - 44 - 24, 1.2), 44, y + 56, 12,
+                  C["text3"], tracking=1.2))
+        s.add(f'<path d="{notch(rail_x - 13, y + 8, 26, 26, 4)}" fill="{C["space"]}" stroke="{col}" stroke-width="1.6"/>')
+        s.add(px(st.get("pixel", "brief"), rail_x - 8, y + 13, 2, col))
+        tx = rail_x + 40
+        s.add(s.t("geist_sb", st["title"], tx, y + 30, 20, C["text"], tracking=-0.3))
+        s.add(s.t("geist_md", st["org"], tx + tw("geist_sb", st["title"], 20, -0.3) + 14, y + 30, 16, C["amber"]))
+        for j, ln in enumerate(wrap("geist", st.get("note", ""), 15.5, 830, 2)):
+            s.add(s.t("geist", ln, tx, y + 56 + j * 22, 15.5, C["text2"]))
+        badge(s, W - 44, y + 10, label, col, w=150, anchor="end")
+    return s.render()
+
+
+def achievements_head(c):
+    W, H = 1200, 96
+    earned = c.get("achievements", [])
+    s = Svg(W, H, f"Achievements: {len(earned)} unlocked")
+    frame(s, W, H, rx=18, stars=16, seed=31)
+    header(s, 44, 58, "ACHIEVEMENTS", "· certifications", W)
+    nxt = c.get("achievements_next")
+    right = f"{len(earned)} UNLOCKED" + (f" · NEXT: {nxt.upper()}" if nxt else "")
+    s.add(s.t("gmono_md", right, W - 44 + 1.6, 57, 13, C["mint"], tracking=1.6, anchor="end"))
+    return s.render()
+
+
+def achievement(a, i, n):
+    """One badge. Cards are 400 wide with the 12px gutters split between neighbours, so n of them at
+    100/n % sit edge to edge with the full-width cards."""
+    CW, H = 400, 176
+    left = 0 if i == 0 else (8 if i == n - 1 else 4)
+    w = 392
+    s = Svg(CW, H, f'{a["title"]}, {a["issuer"]}, {a["date"]}')
+    s.body.append(f'<g transform="translate({left} 0)">')
+    frame(s, w, H - 12, rx=16, stars=12, seed=101 + i)
+    s.add(px("medal", 26, 28, 3, C["amber"], ' filter="url(#glow)"'))
+    s.add(s.t("gmono_md", "UNLOCKED", 72, 44, 11, C["mint"], tracking=2))
+    s.add(s.t("gmono", a["date"].upper(), w - 24, 44, 11, C["text3"], tracking=1.2, anchor="end"))
+    for j, ln in enumerate(wrap("geist_sb", a["title"], 18, w - 52, 2)):
+        s.add(s.t("geist_sb", ln, 26, 84 + j * 24, 18, C["text"], tracking=-0.2))
+    s.add(s.t("gmono", a["issuer"], 26, H - 44, 13, C["text2"]))
+    s.add(s.t("gmono_md", "VIEW", w - 44 + 1.5, H - 44, 12, C["cyan"], tracking=1.5, anchor="end"))
+    s.add(px("play", w - 36, H - 54, 1.5, C["cyan"]))
+    s.add("</g>")
     return s.render()
 
 
@@ -460,6 +552,13 @@ def build(d, c):
              "footer": footer(d, c, x)}
     for i, m in enumerate(missions, 1):
         cards[f"mission-{i}"] = mission_row(m, i, stars.get(m.get("repo", ""), 0))
+    if c.get("campaign"):
+        cards["campaign"] = campaign(c)
+    ach = c.get("achievements", [])
+    if ach:
+        cards["achievements"] = achievements_head(c)
+        for i, a in enumerate(ach):
+            cards[f"badge-{i + 1}"] = achievement(a, i, len(ach))
     if c.get("quests"):
         cards["quests"] = quests(c)
     if c.get("inventory"):
@@ -486,6 +585,15 @@ def build(d, c):
     for i, m in enumerate(missions, 1):
         md.append(f'<a href="{esc(m["url"])}">{img(f"mission-{i}", m["title"])}</a>')
     md.append("")
+    if c.get("campaign"):
+        md += [img("campaign", "Campaign: career log"), ""]
+    if ach:
+        md += [img("achievements", "Achievements"), ""]
+        pct = f'{100 / len(ach):.3f}'.rstrip("0").rstrip(".") + "%"
+        wattr = f'width="{pct}"'
+        md.append("<p>" + "".join(f'<a href="{esc(a["url"])}">{img(f"badge-{i + 1}", a["title"], attr=wattr)}</a>'
+                                  for i, a in enumerate(ach)) + "</p>")
+        md.append("")
     if c.get("quests"):
         md += [img("quests", "Quest log"), ""]
     if c.get("inventory"):
