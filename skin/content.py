@@ -8,7 +8,7 @@ from core import about_md, derive, display_name, esc, header_comment, tagline
 LEVELS = {"advanced": 3, "intermediate": 2, "learning": 1}
 LEVEL_NAME = {3: "Advanced", 2: "Intermediate", 1: "Learning", 0: ""}
 KIND = {"cap": "Education", "brief": "Work", "chart": "Volunteer", "book": "Training"}
-GALLERY = [("arcade", "Query Run"), ("console", "SQL Console"), ("report", "Report"), ("blueprint", "Blueprint")]
+GALLERY = [("midnight", "Midnight"), ("ivory", "Ivory"), ("obsidian", "Obsidian"), ("arcade", "Query Run")]
 
 
 def _ym(v, end=False):

@@ -7,7 +7,7 @@ Graphite & Brass README. Three designs, one data engine.
     python skin/build.py --design all --sample --out preview
                                             render every design into preview/<design>/
 
-Designs: arcade · editorial · studio · instrument   (set "design" in skin.json)
+Designs: midnight · ivory · obsidian · arcade   (set "design" in skin.json)
 """
 import argparse
 import json
@@ -18,14 +18,14 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import core                                         # noqa: E402
 from content import GALLERY                                  # noqa: E402
-from designs import arcade, blueprint, console, editorial, instrument, report, studio   # noqa: E402
+from designs import arcade, minimal                          # noqa: E402
 
-DESIGNS = {m.NAME: m for m in (arcade, console, report, blueprint, editorial, studio, instrument)}
+DESIGNS = {m.NAME: m for m in (minimal.midnight, minimal.ivory, minimal.obsidian, arcade)}
 BLURBS = {
-    "arcade": "A game screen: the contribution grid is a level, a pixel ship collects every busy week.",
-    "console": "A psql session: every section is a query and its result set.",
-    "report": "A BI report page: KPI cards, weekly and weekday charts, a career Gantt chart, a skill matrix.",
-    "blueprint": "An engineering drawing: title block, parts list, revision history, inspection stamps.",
+    "midnight": "Minimal. Deep navy-black, a soft cobalt and peach glow behind frosted glass.",
+    "ivory": "Minimal. Warm paper, gentle sand and sage light, a serif for the name and numbers.",
+    "obsidian": "Minimal. True black, metallic type, one thin coloured edge light.",
+    "arcade": "Playful. A game screen where a pixel ship flies the real contribution grid.",
 }
 ROOT = core.SKIN.parent
 
@@ -49,7 +49,7 @@ def main():
     ap.add_argument("--sample", action="store_true", help="made-up data, no network")
     ap.add_argument("--data", help="render from JSON saved with --save-data")
     ap.add_argument("--save-data", help="save the fetched data to this file")
-    ap.add_argument("--design", help="arcade, editorial, studio, instrument or all (default: skin.json)")
+    ap.add_argument("--design", help="midnight, ivory, obsidian, arcade or all (default: skin.json)")
     ap.add_argument("--out", help="output folder (default: repo root)")
     ap.add_argument("--gallery", action="store_true", help="also render every gallery skin into skins/<name>/")
     a = ap.parse_args()

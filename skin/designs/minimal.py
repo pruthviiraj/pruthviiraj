@@ -1,0 +1,401 @@
+"""H · Minimal. One restrained layout in three finishes: Midnight, Ivory and Obsidian, each with a light
+and a dark variant. Depth comes from light (soft radial glows), glass edges and fine grain, never from
+ornament. Few elements, generous space, type does the work."""
+from types import SimpleNamespace
+
+from content import model
+from core import (PULSE_CSS, Svg, about_md, arrow, avatar, esc, fit, fmt_k, header_comment, icon, initials,
+                  line, pulse, rect, smooth_path, truncate, tw, wrap)
+
+ASSET_DIR = "assets/cards"
+W = 1200
+
+PRESETS = {
+    "midnight": {
+        "label": "Midnight", "display": "geist_sb", "dtrack": -0.035,
+        "dark": {"bg": "#06080F", "panel": ("#FFFFFF", 0.035), "edge": (("#FFFFFF", 0.20), ("#FFFFFF", 0.04)),
+                 "t1": "#F4F6FB", "t2": "#A7B0C5", "t3": "#6A7390", "line": "#1B2133",
+                 "glows": [("#2F5BFF", 0.34, 0.12, -0.15, 0.62), ("#7FB3FF", 0.12, 0.86, 0.05, 0.42),
+                           ("#FFB27A", 0.13, 0.98, 1.15, 0.5)],
+                 "accents": ["#86A8FF", "#8FE3CF", "#FFC4A0", "#C9BCFF", "#FFA3B5"], "dot": "#3DDC97",
+                 "btn": ("#F4F6FB", "#06080F"), "grain": (1, 0.035), "name": ["#FFFFFF", "#C9D2EA"],
+                 "glow_card": 0.22},
+        "light": {"bg": "#F7F8FC", "panel": ("#FFFFFF", 0.75), "edge": (("#0B1220", 0.09), ("#0B1220", 0.06)),
+                  "t1": "#0B1220", "t2": "#4A5368", "t3": "#8890A3", "line": "#E4E7EF",
+                  "glows": [("#3B6BFF", 0.16, 0.12, -0.15, 0.62), ("#8EC5FF", 0.18, 0.86, 0.05, 0.42),
+                            ("#FFB27A", 0.16, 0.98, 1.15, 0.5)],
+                  "accents": ["#3557D6", "#0F8F78", "#C2653A", "#6D4BD8", "#C23B5A"], "dot": "#16A34A",
+                  "btn": ("#0B1220", "#FFFFFF"), "grain": (0, 0.03), "name": ["#0B1220", "#3B4459"],
+                  "glow_card": 0.14},
+    },
+    "ivory": {
+        "label": "Ivory", "display": "serif", "dtrack": -0.005,
+        "light": {"bg": "#F5F0E8", "panel": ("#FFFDF9", 0.72), "edge": (("#3B2F25", 0.10), ("#3B2F25", 0.06)),
+                  "t1": "#1F1A16", "t2": "#5B5148", "t3": "#9A8F84", "line": "#E5DCCF",
+                  "glows": [("#E6CFAE", 0.75, 0.08, -0.1, 0.6), ("#EFC9BB", 0.5, 0.96, 0.15, 0.45),
+                            ("#CFDFCB", 0.6, 0.72, 1.2, 0.55)],
+                  "accents": ["#8B5E3C", "#5E7B5A", "#9A4F4F", "#4F6A8A", "#7A6A4F"], "dot": "#5E7B5A",
+                  "btn": ("#1F1A16", "#F5F0E8"), "grain": (0, 0.045), "name": None, "glow_card": 0.45},
+        "dark": {"bg": "#13100D", "panel": ("#FFFFFF", 0.035), "edge": (("#FFFFFF", 0.16), ("#FFFFFF", 0.035)),
+                 "t1": "#F3ECE2", "t2": "#BDB2A5", "t3": "#857B6F", "line": "#2A241E",
+                 "glows": [("#6B4E33", 0.45, 0.08, -0.1, 0.6), ("#5A3430", 0.32, 0.96, 0.15, 0.45),
+                           ("#34463A", 0.38, 0.72, 1.2, 0.55)],
+                 "accents": ["#D9B38C", "#A9C4A2", "#E0A39A", "#A8BCD9", "#D8C9A8"], "dot": "#A9C4A2",
+                 "btn": ("#F3ECE2", "#13100D"), "grain": (1, 0.04), "name": None, "glow_card": 0.30},
+    },
+    "obsidian": {
+        "label": "Obsidian", "display": "geist_sb", "dtrack": -0.04,
+        "dark": {"bg": "#000000", "panel": ("#FFFFFF", 0.03), "edge": (("#FFFFFF", 0.16), ("#FFFFFF", 0.03)),
+                 "t1": "#FAFAFA", "t2": "#A1A1AA", "t3": "#6B6B74", "line": "#1C1C1F",
+                 "glows": [("#FFFFFF", 0.07, 0.5, -0.45, 0.75)],
+                 "accents": ["#6EE7F9", "#A78BFA", "#FCA5A5", "#86EFAC", "#FDE68A"], "dot": "#86EFAC",
+                 "btn": ("#FAFAFA", "#000000"), "grain": (1, 0.03), "name": ["#FFFFFF", "#8E8E96", "#E9E9EE"],
+                 "edge_light": ["#6EE7F9", "#A78BFA", "#FCA5A5"], "glow_card": 0.16, "metal": True},
+        "light": {"bg": "#FFFFFF", "panel": ("#FAFAFA", 1.0), "edge": (("#000000", 0.09), ("#000000", 0.07)),
+                  "t1": "#09090B", "t2": "#52525B", "t3": "#9A9AA3", "line": "#EDEDEF",
+                  "glows": [("#000000", 0.035, 0.5, -0.45, 0.75)],
+                  "accents": ["#0891B2", "#7C3AED", "#DC2626", "#16A34A", "#CA8A04"], "dot": "#16A34A",
+                  "btn": ("#09090B", "#FFFFFF"), "grain": (0, 0.025), "name": ["#09090B", "#5A5A63", "#27272A"],
+                  "edge_light": ["#0891B2", "#7C3AED", "#DC2626"], "glow_card": 0.10, "metal": True},
+    },
+}
+CSS = (PULSE_CSS + "@keyframes drift{from{transform:translate(0,0)}to{transform:translate(46px,18px)}}"
+       ".drift{animation:drift 22s ease-in-out infinite alternate}")
+
+
+def surface(s, t, w, h, rx=24, glows=None, grain=False, ident="c", edge_light=False):
+    s.css.append(CSS)
+    s.defs.append(f'<clipPath id="cl-{ident}"><rect width="{w}" height="{h}" rx="{rx}"/></clipPath>')
+    (c0, a0), (c1, a1) = t["edge"]
+    s.defs.append(f'<linearGradient id="eg-{ident}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c0}" '
+                  f'stop-opacity="{a0}"/><stop offset="1" stop-color="{c1}" stop-opacity="{a1}"/></linearGradient>')
+    body = [rect(0, 0, w, h, 0, t["bg"])]
+    gl = []
+    for k, (col, a, fx, fy, fr) in enumerate(glows if glows is not None else t["glows"]):
+        gid = f"gl-{ident}-{k}"
+        s.defs.append(f'<radialGradient id="{gid}" gradientUnits="userSpaceOnUse" cx="{w * fx:.0f}" cy="{h * fy:.0f}" '
+                      f'r="{w * fr:.0f}"><stop offset="0" stop-color="{col}" stop-opacity="{a}"/><stop offset="1" '
+                      f'stop-color="{col}" stop-opacity="0"/></radialGradient>')
+        gl.append(f'<rect x="-60" y="-60" width="{w + 120}" height="{h + 120}" fill="url(#{gid})"/>')
+    body.append(f'<g class="drift">{"".join(gl)}</g>' if ident == "hero" else "".join(gl))
+    if grain:
+        g, ga = t["grain"]
+        s.defs.append(f'<filter id="gr-{ident}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" '
+                      f'baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 {g} '
+                      f'0 0 0 0 {g} 0 0 0 0 {g} 0 0 0 {ga * 2:.3f} 0"/></filter>')
+        body.append(f'<rect width="{w}" height="{h}" filter="url(#gr-{ident})"/>')
+    s.add(f'<g clip-path="url(#cl-{ident})">{"".join(body)}</g>')
+    s.add(rect(0.75, 0.75, w - 1.5, h - 1.5, rx, "none", f"url(#eg-{ident})", 1.5))
+    if edge_light and t.get("edge_light"):
+        cs = t["edge_light"]
+        s.defs.append(f'<linearGradient id="el-{ident}" x1="0" x2="1"><stop offset="0" stop-color="{cs[0]}" stop-opacity="0"/>'
+                      f'<stop offset=".3" stop-color="{cs[0]}"/><stop offset=".55" stop-color="{cs[1]}"/>'
+                      f'<stop offset=".8" stop-color="{cs[2]}"/><stop offset="1" stop-color="{cs[2]}" stop-opacity="0"/>'
+                      f'</linearGradient>')
+        s.add(f'<rect x="{w * 0.12:.0f}" y="0" width="{w * 0.76:.0f}" height="1.6" fill="url(#el-{ident})"/>')
+
+
+def glass(s, t, x, y, w, h, rx, ident):
+    col, a = t["panel"]
+    s.add(rect(x, y, w, h, rx, col, extra=f' fill-opacity="{a}"'))
+    s.add(rect(x + 0.75, y + 0.75, w - 1.5, h - 1.5, rx, "none", f"url(#eg-{ident})", 1.2))
+
+
+def name_fill(s, t, ident):
+    stops = t.get("name")
+    if not stops:
+        return t["t1"]
+    st = "".join(f'<stop offset="{k / (len(stops) - 1):.2f}" stop-color="{c}"/>' for k, c in enumerate(stops))
+    s.defs.append(f'<linearGradient id="nm-{ident}" x1="0" y1="0" x2="0" y2="1">{st}</linearGradient>')
+    return f"url(#nm-{ident})"
+
+
+def metric_fill(s, t, col, ident):
+    if t.get("metal"):
+        s.defs.append(f'<linearGradient id="mt-{ident}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["t1"]}"/>'
+                      f'<stop offset="1" stop-color="{col}"/></linearGradient>')
+        return f"url(#mt-{ident})"
+    return col
+
+
+# ------------------------------------------------------------------ cards
+
+def hero(m, P, t):
+    H = 520
+    s = Svg(W, H, f"{m.name}, {m.cls}", m.tagline)
+    surface(s, t, W, H, 28, grain=True, ident="hero", edge_light=True)
+    df, dtr = P["display"], P["dtrack"]
+    if m.status:
+        cw = tw("geist_md", m.status, 14) + 46
+        glass(s, t, 64, 52, cw, 34, 17, "hero")
+        s.add(pulse(64 + 19, 69, 4, t["dot"], 2.8))
+        s.add(s.t("geist_md", m.status, 64 + 32, 74, 14, t["t2"]))
+    if m.location or m.attrs:
+        loc = dict(m.attrs).get("BASE") or m.location
+        s.add(s.t("geist", loc, W - 64, 74, 14, t["t3"], anchor="end"))
+
+    ax, ay, r = 152, 236, 84
+    s.defs.append(f'<radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="{ax}" cy="{ay}" r="{r * 1.9:.0f}">'
+                  f'<stop offset="0.45" stop-color="{t["accents"][0]}" stop-opacity="0.28"/>'
+                  f'<stop offset="1" stop-color="{t["accents"][0]}" stop-opacity="0"/></radialGradient>')
+    s.add(f'<circle cx="{ax}" cy="{ay}" r="{r * 1.9:.0f}" fill="url(#halo)"/>')
+    s.add(f'<circle cx="{ax}" cy="{ay}" r="{r + 5}" fill="none" stroke="url(#eg-hero)" stroke-width="1.5"/>')
+    img = avatar(s, m.d, ax, ay, r, "me")
+    s.add(img or s.t(df, initials(m.name), ax, ay + 18, 52, t["t1"], anchor="middle"))
+
+    x0 = 282
+    ns = fit(df, m.name, 76 if df == "serif" else 70, W - 64 - x0, dtr)
+    s.add(s.t(df, m.name, x0 - 3, 222, ns, name_fill(s, t, "hero"), tracking=dtr * ns))
+    s.add(s.t("geist_md", m.cls, x0, 262, 20, t["t2"], tracking=-0.2))
+    y = 300
+    for ln in wrap("geist", m.tagline, 17.5, 780, 2):
+        s.add(s.t("geist", ln, x0, y, 17.5, t["t3"]))
+        y += 27
+    now = m.c.get("now")
+    if now:
+        lw = tw("geist_md", "Now", 12.5) + 20
+        s.add(rect(x0, y + 4, lw, 24, 12, t["accents"][0], extra=' fill-opacity="0.16"'))
+        s.add(s.t("geist_md", "Now", x0 + 10, y + 20.5, 12.5, t["accents"][0]))
+        s.add(s.t("geist", now, x0 + lw + 10, y + 21, 15, t["t2"]))
+
+    dy = 404
+    s.defs.append(f'<linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="{t["t3"]}" stop-opacity="0"/>'
+                  f'<stop offset=".5" stop-color="{t["t3"]}" stop-opacity=".45"/><stop offset="1" stop-color="{t["t3"]}" '
+                  f'stop-opacity="0"/></linearGradient>')
+    s.add(rect(64, dy, W - 128, 1, 0, "url(#hl)"))
+    stats = [(f"{m.total:,}", "contributions, last 12 months"), (f"{m.streak}", "day streak"),
+             (f"{m.active}", "active days"), (f"{m.repos}", "public repositories")]
+    colw = (W - 128) / len(stats)
+    for i, (val, lab) in enumerate(stats):
+        sx = 64 + i * colw + (28 if i else 0)
+        if i:
+            s.add(line(64 + i * colw, dy + 30, 64 + i * colw, dy + 86, t["line"]))
+        vs = 38 if df == "serif" else 34
+        s.add(s.t(df, val, sx - 1, dy + 60, vs, t["t1"], tracking=dtr * vs))
+        s.add(s.t("geist", lab, sx, dy + 86, 13.5, t["t3"]))
+        if i == 0 and len(m.weekly) > 1:
+            vx = sx + tw(df, val, vs, dtr * vs) + 18
+            pts = [(vx + 120 * k / (len(m.weekly) - 1), dy + 58 - 24 * v / (max(m.weekly) or 1))
+                   for k, v in enumerate(m.weekly)]
+            s.add(f'<path d="{smooth_path(pts, floor=dy + 58)}" fill="none" stroke="{t["accents"][0]}" '
+                  f'stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>')
+    return s.render()
+
+
+def button(item, primary, t):
+    H, fs = 52, 16
+    w = 22 + 18 + 10 + tw("geist_md", item["label"], fs) + 24
+    s = Svg(round(w), H, item["label"])
+    s.css.append(CSS)
+    (c0, a0), (c1, a1) = t["edge"]
+    s.defs.append(f'<linearGradient id="eg-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c0}" '
+                  f'stop-opacity="{a0 * 1.4:.2f}"/><stop offset="1" stop-color="{c1}" stop-opacity="{a1}"/></linearGradient>')
+    if primary:
+        s.add(rect(0, 0, w, H, H / 2, t["btn"][0]))
+        fg, ic = t["btn"][1], t["btn"][1]
+    else:
+        col, a = t["panel"]
+        s.add(rect(0, 0, w, H, H / 2, t["bg"]))
+        s.add(rect(0, 0, w, H, H / 2, col, extra=f' fill-opacity="{min(1, a * 2.5):.2f}"'))
+        s.add(rect(0.75, 0.75, w - 1.5, H - 1.5, H / 2 - 0.75, "none", "url(#eg-b)", 1.3))
+        fg, ic = t["t1"], t["t2"]
+    if item.get("icon"):
+        s.add(icon(item["icon"], 22, (H - 18) / 2, 18, ic))
+    else:
+        s.add(rect(24, H / 2 - 9, 13, 17, 2.5, "none", ic, 1.6))
+    s.add(s.t("geist_md", item["label"], 50, H / 2 + 5.6, fs, fg, tracking=-0.1))
+    return s.render()
+
+
+def heading(P, t, title, right=""):
+    s = Svg(W, 78, title)
+    s.add(s.t(P["display"], title, 0, 52, 32 if P["display"] == "serif" else 28, t["t1"],
+              tracking=P["dtrack"] * 30))
+    if right:
+        s.add(s.t("geist", right, W, 50, 14, t["t3"], anchor="end"))
+    return s.render()
+
+
+def project(mi, i, P, t, side):
+    """side: 'wide' spans the row; 'left'/'right' are 600 wide with the 16px gutter split between them."""
+    wide = side == "wide"
+    cw, H, GB = (W if wide else 592), (290 if wide else 280), 14
+    ox = 8 if side == "right" else 0
+    s = Svg(W if wide else 600, H + GB, f'{mi["title"]}: {mi.get("metric", "")} {mi.get("metric_label", "")}')
+    s.add(f'<g transform="translate({ox} 0)">')
+    acc = t["accents"][(i - 1) % len(t["accents"])]
+    ga = t["glow_card"]
+    surface(s, t, cw, H, 24, glows=[(acc, ga, 0.95, -0.05, 0.62 if not wide else 0.45),
+                                    (acc, ga * 0.35, 0.0, 1.1, 0.5 if not wide else 0.35)], ident=f"p{i}")
+    df, dtr = P["display"], P["dtrack"]
+    s.add(s.t("geist_md", mi.get("category", ""), 32, 50, 14, t["t3"]))
+    s.add(f'<circle cx="{cw - 46}" cy="44" r="17" fill="none" stroke="url(#eg-p{i})" stroke-width="1.3"/>')
+    s.add(arrow(cw - 46, 44, 10, t["t2"], 1.6))
+    metric = mi.get("metric") or ""
+    ms = 80 if wide else 62
+    if df == "serif":
+        ms += 8
+    ms = fit(df, metric, ms, cw - 64, dtr)
+    my = 150 if wide else 142
+    s.add(s.t(df, metric, 30, my, ms, metric_fill(s, t, acc, f"p{i}"), tracking=dtr * ms))
+    lab = mi.get("metric_label", "")
+    s.add(s.t("geist", truncate("geist", lab, 16, cw - 64), 32, my + 34, 16, t["t2"]))
+    reserve = (tw("geist_md", "In progress", 12.5) + 40) if mi.get("status") == "in progress" else (
+        90 if mi.get("stars") else 0)
+    s.add(s.t("geist_sb", truncate("geist_sb", mi["title"], 21, cw - 64, -0.3), 32, H - 64, 21, t["t1"], tracking=-0.3))
+    stack = " · ".join(mi.get("stack", [])[:4])
+    s.add(s.t("geist", truncate("geist", stack, 14, cw - 64 - reserve), 32, H - 36, 14, t["t3"]))
+    if wide and mi.get("summary"):
+        sx = cw * 0.55
+        s.add(rect(sx - 28, 92, 1, 120, 0, t["line"]))
+        for j, ln in enumerate(wrap("geist", mi["summary"], 16.5, cw - sx - 40, 4)):
+            s.add(s.t("geist", ln, sx, 112 + j * 26, 16.5, t["t2"]))
+    if mi.get("status") == "in progress":
+        lw = tw("geist_md", "In progress", 12.5) + 22
+        s.add(rect(cw - 32 - lw, H - 56, lw, 26, 13, acc, extra=' fill-opacity="0.16"'))
+        s.add(s.t("geist_md", "In progress", cw - 32 - lw / 2, H - 38.5, 12.5, acc, anchor="middle"))
+    elif mi.get("stars"):
+        s.add(s.t("geist", f'{mi["stars"]} stars', cw - 32, H - 36, 14, t["t3"], anchor="end"))
+    s.add("</g>")
+    return s.render()
+
+
+def experience(m, P, t):
+    stages = m.campaign
+    rh = 58
+    H = 100 + rh * len(stages) + 18
+    s = Svg(W, H, "Experience: " + "; ".join(f'{st["when"]} {st["title"]}, {st["org"]}' for st in stages))
+    surface(s, t, W, H, 24, glows=[(t["accents"][1], t["glow_card"] * 0.5, 1.0, -0.1, 0.45)], ident="ex")
+    s.add(s.t(P["display"], "Experience", 40, 62, 28 if P["display"] == "serif" else 24, t["t1"],
+              tracking=P["dtrack"] * 26))
+    for r, st in enumerate(stages):
+        y = 96 + rh * r
+        s.add(line(40, y, W - 40, y, t["line"]))
+        s.add(s.t("gmono", st["when"], 40, y + 36, 13.5, t["t3"]))
+        s.add(s.t("geist_sb", st["title"], 230, y + 36, 17, t["t1"], tracking=-0.2))
+        s.add(s.t("geist", st["org"], 230 + tw("geist_sb", st["title"], 17, -0.2) + 14, y + 36, 16, t["t2"]))
+        if st["status"] == "in progress":
+            s.add(pulse(W - 52, y + 30, 4, t["dot"], 2.8))
+            s.add(s.t("geist_md", "In progress", W - 66, y + 35, 13.5, t["t2"], anchor="end"))
+    return s.render()
+
+
+def toolkit(m, P, t):
+    groups = [g for g in m.inventory if any(it["lvl"] for it in g["items"])] or m.inventory
+    extra = [g for g in m.inventory if g not in groups]
+    n = max(1, len(groups))
+    rows = max((len(g["items"]) for g in groups), default=0)
+    lh = 30
+    H = 118 + rows * lh + 22 + (58 if extra else 0)
+    s = Svg(W, H, "Toolkit: " + "; ".join(f'{g["group"]}: {", ".join(it["name"] for it in g["items"])}' for g in groups))
+    surface(s, t, W, H, 24, glows=[(t["accents"][3], t["glow_card"] * 0.5, 0.0, 1.1, 0.45)], ident="tk")
+    s.add(s.t(P["display"], "Toolkit", 40, 62, 28 if P["display"] == "serif" else 24, t["t1"], tracking=P["dtrack"] * 26))
+    lx = W - 40
+    for lab, col in (("learning", t["t3"]), ("intermediate", t["t2"]), ("advanced", t["t1"])):
+        lx -= tw("geist", lab, 13)
+        s.add(s.t("geist", lab, lx, 58, 13, t["t3"]))
+        lx -= 12
+        s.add(f'<circle cx="{lx}" cy="53.5" r="3.5" fill="{col}"/>')
+        lx -= 20
+    colw = (W - 80) / n
+    for gi, g in enumerate(groups):
+        x = 40 + gi * colw
+        s.add(s.t("geist_md", g["group"], x, 104, 13.5, t["t3"]))
+        for j, it in enumerate(sorted(g["items"], key=lambda it: -it["lvl"])):
+            col = {3: t["t1"], 2: t["t2"], 1: t["t3"]}.get(it["lvl"], t["t2"])
+            font = "geist_md" if it["lvl"] == 3 else "geist"
+            s.add(s.t(font, truncate(font, it["name"], 16, colw - 24), x, 140 + j * lh, 16, col))
+    y = 140 + rows * lh + 6
+    for g in extra:
+        s.add(line(40, y - 4, W - 40, y - 4, t["line"]))
+        s.add(s.t("geist_md", g["group"], 40, y + 30, 13.5, t["t3"]))
+        gx = 40 + tw("geist_md", g["group"], 13.5) + 24
+        s.add(s.t("geist", truncate("geist", " · ".join(it["name"] for it in g["items"]), 15, W - 40 - gx), gx, y + 30,
+                  15, t["t2"]))
+        y += 58
+    return s.render()
+
+
+def cert(a, i, n, P, t):
+    CW, H = 400, 150
+    left = 0 if i == 1 else (8 if i == n else 4)
+    w = 392
+    s = Svg(CW, H + 12, f'{a["title"]}, {a["issuer"]}, {a["date"]}')
+    s.add(f'<g transform="translate({left} 0)">')
+    surface(s, t, w, H, 20, glows=[(t["accents"][(i + 1) % 5], t["glow_card"] * 0.6, 1.0, -0.2, 0.7)], ident=f"c{i}")
+    s.add(s.t("geist", a["issuer"], 26, 40, 13.5, t["t3"]))
+    for j, ln in enumerate(wrap("geist_sb", a["title"], 17, w - 52, 2)):
+        s.add(s.t("geist_sb", ln, 26, 74 + j * 23, 17, t["t1"], tracking=-0.2))
+    s.add(s.t("geist", a["date"], 26, H - 24, 13.5, t["t3"]))
+    s.add(f'<circle cx="{w - 38}" cy="{H - 30}" r="15" fill="none" stroke="url(#eg-c{i})" stroke-width="1.3"/>')
+    s.add(arrow(w - 38, H - 30, 9, t["t2"], 1.5))
+    s.add("</g>")
+    return s.render()
+
+
+def footer(m, P, t):
+    H = 96
+    s = Svg(W, H, "Footer")
+    s.add(s.t(P["display"], m.name, W / 2, 46, 22 if P["display"] == "serif" else 18, t["t2"], anchor="middle",
+              tracking=P["dtrack"] * 20))
+    s.add(s.t("geist", f"Updated daily from GitHub · {m.updated.strftime('%d %b %Y').lstrip('0')}", W / 2, 74, 13,
+              t["t3"], anchor="middle"))
+    return s.render()
+
+
+def build_preset(key, d, c):
+    P = PRESETS[key]
+    m = model(d, c)
+    ms = m.missions
+    assets = {}
+    for th in ("dark", "light"):
+        t = P[th]
+        cards = {"hero": hero(m, P, t), "s-work": heading(P, t, "Selected work", f"{len(ms)} projects"),
+                 "experience": experience(m, P, t), "toolkit": toolkit(m, P, t),
+                 "s-certs": heading(P, t, "Certifications", f"next: {m.next_cert}" if m.next_cert else ""),
+                 "footer": footer(m, P, t)}
+        for i, mi in enumerate(ms, 1):
+            # one wide feature card, then pairs; an odd one out at the end also goes wide
+            rest = len(ms) - 1
+            if i == 1 or (i == len(ms) and rest % 2 == 1):
+                side = "wide"
+            else:
+                side = "left" if (i - 2) % 2 == 0 else "right"
+            cards[f"work-{i}"] = project(mi, i, P, t, side)
+        for i, a in enumerate(m.achievements, 1):
+            cards[f"cert-{i}"] = cert(a, i, len(m.achievements), P, t)
+        for i, it in enumerate(m.contact):
+            cards[f"btn-{i}"] = button(it, i == 0, t)
+        for k, v in cards.items():
+            assets.setdefault(k, {})[th] = v
+
+    def one(name, alt, attr='width="100%"'):
+        return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="./{ASSET_DIR}/{name}-dark.svg">'
+                f'<source media="(prefers-color-scheme: light)" srcset="./{ASSET_DIR}/{name}-light.svg">'
+                f'<img alt="{esc(alt)}" src="./{ASSET_DIR}/{name}-dark.svg" {attr}></picture>')
+
+    from content import gallery_line
+    md = [header_comment(key), one("hero", f"{m.name}, {m.cls}"), ""]
+    h = 'height="40"'
+    md += ['<p align="center">', "  " + "&nbsp;\n  ".join(
+        f'<a href="{esc(it["url"])}">{one(f"btn-{i}", it["label"], h)}</a>' for i, it in enumerate(m.contact)), "</p>", ""]
+    md += [c.get("about_short") or about_md(c), "", one("s-work", "Selected work"), ""]
+    cells = []
+    for i, mi in enumerate(ms, 1):
+        wide = i == 1 or (i == len(ms) and (len(ms) - 1) % 2 == 1)
+        cells.append(f'<a href="{esc(mi["url"])}">{one(f"work-{i}", mi["title"], "width=" + chr(34) + ("100%" if wide else "50%") + chr(34))}</a>')
+    md += ["<p>" + "".join(cells) + "</p>", "", one("experience", "Experience"), "", one("toolkit", "Toolkit"), ""]
+    if m.achievements:
+        wattr = f'width="{100 / len(m.achievements):.3f}%"'
+        md += [one("s-certs", "Certifications"), "",
+               "<p>" + "".join(f'<a href="{esc(a["url"])}">{one(f"cert-{i}", a["title"], wattr)}</a>'
+                               for i, a in enumerate(m.achievements, 1)) + "</p>", ""]
+    md += [one("footer", "Footer"), "", gallery_line(m, key), ""]
+    return assets, "\n".join(md)
+
+
+def make(key):
+    return SimpleNamespace(NAME=key, ASSET_DIR=ASSET_DIR, build=lambda d, c: build_preset(key, d, c))
+
+
+midnight, ivory, obsidian = make("midnight"), make("ivory"), make("obsidian")

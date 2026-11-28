@@ -1,5 +1,5 @@
 {
-  "design": "arcade",
+  "design": "midnight",
   "username": "pruthviiraj",
   "display_name": "Pruthvi Raj Pudi",
   "role": "Data Analyst",
@@ -105,7 +105,10 @@
         "ETL"
       ],
       "status": "cleared",
-      "pixel": "db"
+      "pixel": "db",
+      "category": "Data engineering",
+      "metric": "3 layers",
+      "metric_label": "Bronze, Silver and Gold, unifying CRM and ERP data in SQL Server"
     },
     {
       "title": "Olist Marketplace Data Pipeline",
@@ -119,7 +122,10 @@
         "dbt"
       ],
       "status": "in progress",
-      "pixel": "flow"
+      "pixel": "flow",
+      "category": "Data engineering",
+      "metric": "99,441",
+      "metric_label": "orders through Python, Azure, Snowflake and dbt, 135 checks passing"
     },
     {
       "title": "Workforce Analytics · Atlas Labs",
@@ -133,7 +139,10 @@
         "Data Modeling"
       ],
       "status": "cleared",
-      "pixel": "chart"
+      "pixel": "chart",
+      "category": "Analytics · Power BI",
+      "metric": "16.1%",
+      "metric_label": "attrition diagnosed across 1,470 employees"
     },
     {
       "title": "Sales & Financial Analysis · AtliQ Hardwares",
@@ -147,7 +156,10 @@
         "DAX"
       ],
       "status": "cleared",
-      "pixel": "grid"
+      "pixel": "grid",
+      "category": "Analytics · Excel",
+      "metric": "$598.9M",
+      "metric_label": "revenue analysed across 23 markets, 9.2% target miss"
     },
     {
       "title": "Customer Churn Analysis · Telecom",
@@ -161,7 +173,10 @@
         "Data Validation"
       ],
       "status": "cleared",
-      "pixel": "grid"
+      "pixel": "grid",
+      "category": "Analytics · Excel",
+      "metric": "26.86%",
+      "metric_label": "churn found in 6,687 customers, pricing the top driver"
     }
   ],
   "campaign": [
@@ -453,5 +468,7 @@
     }
   ],
   "footer": "Open to Data Analyst and Analytics Engineer roles · available immediately",
-  "show_views": true
+  "show_views": true,
+  "now": "Data Engineering bootcamp · dbt, Airflow · finishing Nov 2026",
+  "about_short": "**Data Analyst** with an ops background and an engineering mindset: aeronautical engineering, then operations at **Amazon** and **Accenture**, then an **M.S. in Data Science** (Pace, GPA 3.79). I build reporting in **SQL, Python, Power BI and Excel**, and pipelines with **dbt, Snowflake and Airflow**. Open to **Data Analyst** and **Analytics Engineer** roles, available immediately."
 }

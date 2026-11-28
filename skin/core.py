@@ -19,22 +19,14 @@ ICON_CDN = "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/{}.svg"
 
 SANS = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
 FONT_FILES = {
-    "bodoni":   ("bodoni-display-400-normal.woff2", "Didot,'Bodoni 72',Georgia,serif"),
-    "bodoni_m": ("bodoni-text-400-normal.woff2", "Didot,'Bodoni 72',Georgia,serif"),
-    "bodoni_i": ("bodoni-display-400-italic.woff2", "Didot,'Bodoni 72',Georgia,serif"),
-    "inter":    ("inter-latin-400-normal.woff2", SANS),
-    "inter_md": ("inter-latin-500-normal.woff2", SANS),
-    "inter_sb": ("inter-latin-600-normal.woff2", SANS),
     "geist":    ("geist-latin-400-normal.woff2", SANS),
     "geist_md": ("geist-latin-500-normal.woff2", SANS),
     "geist_sb": ("geist-latin-600-normal.woff2", SANS),
     "gmono":    ("geist-mono-latin-400-normal.woff2", "ui-monospace,Menlo,monospace"),
     "gmono_md": ("geist-mono-latin-500-normal.woff2", "ui-monospace,Menlo,monospace"),
-    "doto":     ("doto-latin-900-normal.woff2", "ui-monospace,monospace"),
     "pixel":    ("press-start-2p-latin-400-normal.woff2", "ui-monospace,monospace"),
-    "cond":     ("barlow-condensed-latin-500-normal.woff2", "'Arial Narrow',sans-serif"),
-    "cond_sb":  ("barlow-condensed-latin-600-normal.woff2", "'Arial Narrow',sans-serif"),
-    "smono":    ("space-mono-latin-400-normal.woff2", "ui-monospace,monospace"),
+    "serif":    ("instrument-serif-latin-400-normal.woff2", "Georgia,'Times New Roman',serif"),
+    "serif_i":  ("instrument-serif-latin-400-italic.woff2", "Georgia,'Times New Roman',serif"),
 }
 
 BASE_CSS = ("@keyframes gb-draw{to{stroke-dashoffset:0}}"
