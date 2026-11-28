@@ -1,7 +1,7 @@
 """I · Showcase. A GitSkins-style profile README: flat near-black cards, thin borders, cyan eyebrows in
-mono caps, big bold numbers, outlined tool chips. Fully static: every number comes from skin.json, so it
-needs no Actions, no API and no third-party service. GitHub's own contribution graph shows under it.
-Six blocks: hero (core stack + career scoreboard), toolkit, projects, career, certifications, footer."""
+mono caps, big bold numbers, outlined tool chips. Every number comes from skin.json except the flat
+activity heatmap in the hero, which a live build (the daily workflow) draws from the contribution calendar.
+Six blocks: hero (core stack, live heatmap, career scoreboard), toolkit, projects, career, certifications, footer."""
 from content import model
 from core import PULSE_CSS, Svg, arrow, esc, fit, header_comment, icon, line, pulse, rect, truncate, tw, wrap, about_md
 from designs.minimal import glyph, odometer, tool, tuned
@@ -66,11 +66,19 @@ def chip(s, name, x, y, h=36, size=13.5, delay=None):
 
 # ------------------------------------------------------------------ hero
 
-def hero(m):
+def hero(m, live=False):
+    """Name, typing roles, tagline and core stack; with live data the flat activity heatmap sits
+    under them (where the 3D grid used to be); then the career scoreboard."""
     impact = m.c.get("impact") or []
     core = m.c.get("core_stack") or []
-    H = 452 if impact else 300
-    s = Svg(W, H, f"{m.name}, {m.cls}", m.tagline)
+    hm_h = 280 if live else 0          # heatmap block: header, month labels, 7 rows, caption
+    ty0 = 304 + hm_h
+    H = (ty0 + 148) if impact else (300 + hm_h)
+    desc = m.tagline
+    if live:
+        desc += (f" Last 12 months: {m.total:,} contributions, {m.active} active days, "
+                 f"longest streak {m.best} days.")
+    s = Svg(W, H, f"{m.name}, {m.cls}", desc)
     card(s, W, H, 20)
     eyebrow(s, 48, 62, f"{m.cls} · @{m.login}")
     loc = dict(m.attrs).get("BASE") or m.location or ""
@@ -123,9 +131,21 @@ def hero(m):
         for k, name in enumerate(core):
             x += chip(s, name, x, 246, delay=0.3 + k * 0.06) + 10
 
+    # flat daily heatmap, live data only
+    if live:
+        eyebrow(s, 48, 340, "activity · last 12 months", C["t3"], size=11.5)
+        right = f"{m.total:,} contributions"
+        eyebrow(s, W - 48, 340, right, C["yellow"], anchor="end", size=11.5)
+        _, gb = heatmap(s, m, 48, 384, W - 48)
+        bd = busiest_day(m)
+        cap = (f"{m.active} active days  ·  longest streak {m.best} {'day' if m.best == 1 else 'days'}"
+               + (f"  ·  most active on {bd}s" if bd else ""))
+        s.add(s.t("geist", cap, 48, gb + 32, 13.5, C["t2"]))
+        legend(s, W - 48, gb + 32)
+
     # career scoreboard: real numbers that never go stale
     if impact:
-        ty0, th, gap = 304, 112, 16
+        th, gap = 112, 16
         n = len(impact)
         tw_ = (W - 96 - gap * (n - 1)) / n
         for i, it in enumerate(impact):
@@ -230,77 +250,70 @@ def mission(mi, i):
 # ------------------------------------------------------------------ activity (flat daily heatmap)
 
 WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+HM_ROWS = 7
 
 
-def activity(m):
-    """A flat GitHub-style daily heatmap with four headline numbers. Needs live data, so the README only
-    includes it when the build fetched the real contribution calendar."""
+def busiest_day(m):
+    return WEEKDAYS[max(range(7), key=lambda i: m.by_weekday[i])] if m.total else ""
+
+
+def heatmap(s, m, x0, gy, x1, cell=16, gap=4):
+    """Flat GitHub-style calendar inside the hero, right-aligned to x1. Cells ripple in diagonally
+    once, then a soft band of light sweeps across the squares every few seconds and the latest day
+    glows. With motion off it is simply the finished grid."""
     import datetime as dt
     weeks = m.weeks[-53:]
-    H = 418
-    s = Svg(W, H, f"{m.total:,} contributions in the last year; longest streak {m.best} days; "
-                  f"{m.active} active days")
-    card(s, W, H)
-    s.css.append("@keyframes fadein{from{opacity:0}}@keyframes glow{50%{opacity:.2}}")
-    eyebrow(s, 40, 56, "Activity · last 12 months")
-    eyebrow(s, W - 40, 56, f"updated {m.updated:%b %-d, %Y}", C["t3"], anchor="end")
-
-    # headline numbers
-    busiest = WEEKDAYS[max(range(7), key=lambda i: m.by_weekday[i])] if m.total else "-"
-    stats = [(f"{m.total:,}", "contributions"), (str(m.active), "active days"),
-             (str(m.best), "day longest streak" if m.best == 1 else "days longest streak"), (busiest[:3], "most active day")]
-    sw = (W - 80) / len(stats)
-    for i, (val, lab) in enumerate(stats):
-        x = 40 + i * sw
-        if i:
-            s.add(line(x - 20, 88, x - 20, 140, C["border"]))
-        if val[0].isdigit():
-            end = odometer(s, "geist_sb", val, x, 124, 34, C["t1"], delay=0.3 + i * 0.12, ident=f"a{i}")
-        else:
-            s.add(s.t("geist_sb", val, x, 124, 34, C["t1"], tracking=-0.6))
-            end = x + tw("geist_sb", val, 34, -0.6)
-        s.add(s.t("geist", lab, end + 10, 124, 14, C["t2"]))
-    s.add(line(40, 168, W - 40, 168, C["border"]))
-
-    # the grid: columns are weeks, rows are weekdays (Sunday on top, like GitHub)
-    cell, gap = 16, 4
     pitch = cell + gap
-    gx = W - 40 - len(weeks) * pitch + gap
-    gy = 222
+    gw = len(weeks) * pitch - gap
+    gx = x1 - gw
+    band = 150
+    travel = gw + band + 40
+    s.css.append(".hm{transform-box:fill-box;transform-origin:center;"
+                 "animation:cellin .55s cubic-bezier(.2,.9,.3,1.25) backwards}"
+                 "@keyframes cellin{from{opacity:0;transform:scale(.3)}}"
+                 "@keyframes glow{50%{opacity:.15}}"
+                 f"@keyframes sweep{{0%{{transform:translateX(0)}}60%,100%{{transform:translateX({travel:.0f}px)}}}}")
     for r, lab in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        s.add(s.t("gmono", lab, 40, gy + r * pitch + cell - 3.5, 11.5, C["t3"]))
+        s.add(s.t("gmono", lab, x0, gy + r * pitch + cell - 3.5, 11.5, C["t3"]))
     last_label = -9
     for wi, wk in enumerate(weeks):
         first = dt.date.fromisoformat(wk[0]["date"])
-        starts_month = first.day <= 7 and wi - last_label >= 3 and (wi > 0 or first.day == 1)
-        if starts_month:
+        if first.day <= 7 and wi - last_label >= 3 and (wi > 0 or first.day == 1):
             s.add(s.t("gmono", first.strftime("%b"), gx + wi * pitch, gy - 12, 11.5, C["t3"]))
             last_label = wi
-    latest = weeks[-1][-1]["date"] if weeks and weeks[-1] else None
+    cells, clip = [], []
     for wi, wk in enumerate(weeks):
-        x = gx + wi * pitch
-        cells = "".join(
-            f'<rect x="{x:.0f}" y="{gy + dd["weekday"] * pitch:.0f}" width="{cell}" height="{cell}" rx="3.5" '
-            f'fill="{GH[m.x["level"](dd["count"])]}"/>' for dd in wk)
-        s.add(f'<g style="animation:fadein .45s {0.15 + wi * 0.018:.3f}s ease-out backwards">{cells}</g>')
-    if latest:
+        for dd in wk:
+            x, y = gx + wi * pitch, gy + dd["weekday"] * pitch
+            delay = 0.35 + wi * 0.016 + dd["weekday"] * 0.035
+            cells.append(f'<rect class="hm" x="{x:.0f}" y="{y:.0f}" width="{cell}" height="{cell}" rx="3.5" '
+                         f'fill="{GH[m.x["level"](dd["count"])]}" style="animation-delay:{delay:.2f}s"/>')
+            clip.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{cell}" height="{cell}" rx="3.5"/>')
+    s.add("".join(cells))
+    # the sweep: a light band that only shows through the squares
+    s.defs.append(f'<clipPath id="hmc">{"".join(clip)}</clipPath>'
+                  f'<linearGradient id="hmg" x1="0" x2="1"><stop offset="0" stop-color="#7EE787" stop-opacity="0"/>'
+                  f'<stop offset=".5" stop-color="#7EE787" stop-opacity=".42"/>'
+                  f'<stop offset="1" stop-color="#7EE787" stop-opacity="0"/></linearGradient>')
+    s.add(f'<g clip-path="url(#hmc)"><rect x="{gx - band - 20:.0f}" y="{gy - 4}" width="{band}" height="{HM_ROWS * pitch + 8}" '
+          f'fill="url(#hmg)" style="animation:sweep 7s 2.4s cubic-bezier(.45,0,.25,1) infinite"/></g>')
+    if weeks and weeks[-1]:
         dd = weeks[-1][-1]
         x, y = gx + (len(weeks) - 1) * pitch, gy + dd["weekday"] * pitch
         s.add(f'<rect x="{x - 2.5:.1f}" y="{y - 2.5:.1f}" width="{cell + 5}" height="{cell + 5}" rx="5.5" fill="none" '
-              f'stroke="{C["cyan"]}" stroke-width="1.4" style="animation:glow 2.6s 1.6s ease-in-out infinite"/>')
+              f'stroke="{C["cyan"]}" stroke-width="1.4" style="animation:glow 2.6s 2.2s ease-in-out infinite"/>')
+    return gx, gy + HM_ROWS * pitch - gap
 
-    # footer row: what the colours mean
-    fy = gy + 7 * pitch + 30
-    s.add(s.t("geist", "Every square is one day of commits, pull requests, issues and reviews.", 40, fy, 13, C["t3"]))
-    lx = W - 40
-    s.add(s.t("gmono", "More", lx, fy, 11.5, C["t3"], anchor="end"))
+
+def legend(s, x1, y):
+    lx = x1
+    s.add(s.t("gmono", "More", lx, y, 11.5, C["t3"], anchor="end"))
     lx -= tw("gmono", "More", 11.5) + 8
     for lvl in range(4, -1, -1):
         lx -= 12
-        s.add(rect(lx, fy - 10.5, 12, 12, 3, GH[lvl]))
+        s.add(rect(lx, y - 10.5, 12, 12, 3, GH[lvl]))
         lx -= 3
-    s.add(s.t("gmono", "Less", lx - 5, fy, 11.5, C["t3"], anchor="end"))
-    return s.render()
+    s.add(s.t("gmono", "Less", lx - 5, y, 11.5, C["t3"], anchor="end"))
 
 
 # ------------------------------------------------------------------ career
@@ -378,9 +391,8 @@ def footer(m):
 def build(d, c):
     m = model(d, c)
     live = not d.get("offline")          # --offline renders from skin.json alone, so no heatmap
-    cards = {"hero": hero(m), "toolkit": toolkit(m), "missions": missions_head(m), "career": career(m), "footer": footer(m)}
-    if live:
-        cards["activity"] = activity(m)
+    cards = {"hero": hero(m, live), "toolkit": toolkit(m), "missions": missions_head(m), "career": career(m),
+             "footer": footer(m)}
     for i, mi in enumerate(m.missions, 1):
         cards[f"mission-{i}"] = mission(mi, i)
     for i, a in enumerate(m.achievements, 1):
@@ -404,8 +416,6 @@ def build(d, c):
     md += buttons
     md += [c.get("about_short") or about_md(c), "", img("toolkit", "Toolkit"), "", img("missions", "Featured work"), ""]
     md += [f'<a href="{esc(mi["url"])}">{img(f"mission-{i}", mi["title"])}</a>' for i, mi in enumerate(m.missions, 1)]
-    if live:
-        md += ["", img("activity", "Contribution activity, last 12 months")]
     md += ["", img("career", "Career"), ""]
     if m.achievements:
         wattr = f'width="{100 / len(m.achievements):.3f}%"'
