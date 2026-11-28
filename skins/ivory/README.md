@@ -10,7 +10,7 @@
   <a href="https://drive.google.com/file/d/1ddtBSydSnBSY5J0S1imE7lCA2Pk70Cj4/view?usp=sharing"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/btn-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/btn-3-light.svg"><img alt="Resume" src="./assets/cards/btn-3-dark.svg" height="40"></picture></a>
 </p>
 
-**Data Analyst** with an ops background and an engineering mindset: aeronautical engineering, then operations at **Amazon** and **Accenture**, then an **M.S. in Data Science** (Pace, GPA 3.79). I build reporting in **SQL, Python, Power BI and Excel**, and pipelines with **dbt, Snowflake and Airflow**. Open to **Data Analyst** and **Analytics Engineer** roles, available immediately.
+**Data Analyst** with an ops background and an engineering mindset: aeronautical engineering, then operations at **Amazon** and **Accenture**, then an **M.S. in Data Science** (Pace, GPA 3.79). I build reporting in **SQL, Python, Power BI and Excel**, and pipelines with **dbt, Snowflake and Airflow**. Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles, available immediately.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/s-work-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cards/s-work-light.svg"><img alt="Selected work" src="./assets/cards/s-work-dark.svg" width="100%"></picture>
 

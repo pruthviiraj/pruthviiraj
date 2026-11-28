@@ -128,6 +128,50 @@ def waves(s, t, w, h, ident):
     s.add(f'<g clip-path="url(#cl-{ident})">{"".join(out)}</g>')
 
 
+def glyph(name, x, y, size, fill, bg):
+    """Generic marks for tools without a public logo, drawn on a 24-unit grid to sit beside Simple Icons."""
+    k = size / 24
+    def R(a, b, w, h, r=1.5):
+        return f'<rect x="{x + a * k:.1f}" y="{y + b * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" rx="{r * k:.1f}" fill="{fill}"/>'
+    def C(a, b, r, f=None):
+        return f'<circle cx="{x + a * k:.1f}" cy="{y + b * k:.1f}" r="{r * k:.1f}" fill="{f or fill}"/>'
+    def S(d, wdt=2.2):
+        return (f'<path transform="translate({x:.1f} {y:.1f}) scale({k:.4f})" d="{d}" fill="none" stroke="{fill}" '
+                f'stroke-width="{wdt}" stroke-linecap="round" stroke-linejoin="round"/>')
+    if name == "db":
+        return R(3, 3, 18, 5, 2.5) + R(3, 9.5, 18, 5, 2.5) + R(3, 16, 18, 5, 2.5)
+    if name == "code":
+        return S("M8 6 2.5 12 8 18M16 6l5.5 6-5.5 6M13.5 4.5l-3 15")
+    if name == "bars":
+        return R(3, 13, 4.5, 8) + R(9.75, 8, 4.5, 13) + R(16.5, 3, 4.5, 18)
+    if name == "grid":
+        return "".join(R(3 + i * 6.5, 3 + j * 6.5, 5, 5, 1) for i in range(3) for j in range(3))
+    if name == "cloud":
+        return C(8.5, 13.5, 5) + C(14, 10, 6.5) + C(18.5, 14.5, 4) + R(4, 14, 17, 6, 3)
+    if name == "sigma":
+        return S("M18 4H6l7 8-7 8h12", 2.4)
+    if name == "funnel":
+        return f'<path transform="translate({x:.1f} {y:.1f}) scale({k:.4f})" d="M3 4h18l-7 8.5V20l-4-2v-5.5z" fill="{fill}"/>'
+    if name == "pivot":
+        return R(3, 3, 18, 4.5, 1) + R(3, 9, 4.5, 12, 1) + R(9, 9, 12, 12, 1.5)
+    if name == "flow":
+        return S("M6 7.5 12 16.5 18 7.5", 2) + C(6, 6, 3) + C(18, 6, 3) + C(12, 18, 3)
+    if name == "check":
+        return C(12, 12, 9.5) + (f'<path transform="translate({x:.1f} {y:.1f}) scale({k:.4f})" d="M7.5 12.2l3 3 6-6.4" '
+                                 f'fill="none" stroke="{bg}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')
+    if name == "schema":
+        return R(2.5, 3, 9, 7, 1.5) + R(12.5, 14, 9, 7, 1.5) + S("M7 10v7.5h5.5", 2)
+    if name == "board":
+        return C(5, 12, 3) + C(12, 12, 3) + C(19, 12, 3)
+    return C(12, 12, 4)
+
+
+def mark(it, x, y, size, fill, bg):
+    if it.get("icon"):
+        return icon(it["icon"], x, y, size, fill)
+    return glyph(it.get("glyph") or "", x, y, size, fill, bg)
+
+
 def surface(s, t, w, h, rx=24, glows=None, grain=False, ident="c", edge_light=False):
     s.css.append(CSS)
     s.defs.append(f'<clipPath id="cl-{ident}"><rect width="{w}" height="{h}" rx="{rx}"/></clipPath>')
@@ -366,8 +410,22 @@ def toolkit(m, P, t):
     extra = [g for g in m.inventory if g not in groups]
     n = max(1, len(groups))
     rows = max((len(g["items"]) for g in groups), default=0)
-    lh = 30
-    H = 118 + rows * lh + 22 + (58 if extra else 0)
+    lh = 34
+    colw = (W - 80) / n
+    ex_rows = []
+    for g in extra:
+        xx, line_items, rows_g = 40 + tw("geist_md", g["group"], 13.5) + 28, [], []
+        x_start = xx
+        for it in g["items"]:
+            wi = 18 + 8 + tw("geist", it["name"], 15) + 26
+            if xx + wi > W - 40 and line_items:
+                rows_g.append(line_items)
+                line_items, xx = [], x_start
+            line_items.append((xx, it))
+            xx += wi
+        rows_g.append(line_items)
+        ex_rows.append((g, rows_g))
+    H = 118 + rows * lh + 22 + sum(34 + 32 * len(r) for _, r in ex_rows)
     s = Svg(W, H, "Toolkit: " + "; ".join(f'{g["group"]}: {", ".join(it["name"] for it in g["items"])}' for g in groups))
     surface(s, t, W, H, 24, glows=[(t["accents"][3], t["glow_card"] * 0.5, 0.0, 1.1, 0.45)], ident="tk")
     s.add(s.t(P["display"], "Toolkit", 40, 62, 28 if P["display"] == "serif" else 24, t["t1"], tracking=P["dtrack"] * 26))
@@ -378,7 +436,6 @@ def toolkit(m, P, t):
         lx -= 12
         s.add(f'<circle cx="{lx}" cy="53.5" r="3.5" fill="{col}"/>')
         lx -= 20
-    colw = (W - 80) / n
     for gi, g in enumerate(groups):
         x = 40 + gi * colw
         if gi:
@@ -388,17 +445,20 @@ def toolkit(m, P, t):
         for j, it in enumerate(sorted(g["items"], key=lambda it: -it["lvl"])):
             col = {3: t["t1"], 2: t["t2"], 1: t["t3"]}.get(it["lvl"], t["t2"])
             font = "geist_md" if it["lvl"] == 3 else "geist"
-            s.add(s.t(font, truncate(font, it["name"], 16, colw - 24), x, 140 + j * lh, 16, col))
+            yy = 140 + j * lh
+            s.add(mark(it, x, yy - 14.5, 18, col, t["bg"]))
+            s.add(s.t(font, truncate(font, it["name"], 16, colw - 54), x + 28, yy, 16, col))
     if groups:
         s.add("</g>")
-    y = 140 + rows * lh + 6
-    for g in extra:
+    y = 140 + rows * lh - 4
+    for g, rows_g in ex_rows:
         s.add(line(40, y - 4, W - 40, y - 4, t["line"]))
         s.add(s.t("geist_md", g["group"], 40, y + 30, 13.5, t["t3"]))
-        gx = 40 + tw("geist_md", g["group"], 13.5) + 24
-        s.add(s.t("geist", truncate("geist", " · ".join(it["name"] for it in g["items"]), 15, W - 40 - gx), gx, y + 30,
-                  15, t["t2"]))
-        y += 58
+        for r, items in enumerate(rows_g):
+            for xx, it in items:
+                s.add(mark(it, xx, y + 30 + r * 32 - 13.5, 17, t["t2"], t["bg"]))
+                s.add(s.t("geist", it["name"], xx + 26, y + 30 + r * 32, 15, t["t2"]))
+        y += 34 + 32 * len(rows_g)
     return s.render()
 
 

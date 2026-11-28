@@ -16,7 +16,7 @@
 
 I work in **SQL, Python, Power BI and Excel (Power Query, Power Pivot, DAX)**, and I'm in a 7-month **Data Engineering** bootcamp (dbt, Airflow, ETL), because knowing how data gets built makes me a better analyst. Most recently I volunteered at **Village Book Builders**, where I built a **Looker Studio** dashboard and automated weekly reporting with **Google Apps Script**.
 
-**Open to Data Analyst and Analytics Engineer roles.** Available immediately, full-time, authorized to work in the US (OPT-STEM).
+Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles. Available immediately, full-time, authorized to work in the US (OPT-STEM).
 
 <img src="./assets/cards/missions.svg" alt="Missions" width="100%">
 

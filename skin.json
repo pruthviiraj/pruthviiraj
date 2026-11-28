@@ -5,7 +5,7 @@
   "role": "Data Analyst",
   "focus": "Analytics Engineering",
   "tagline": "I've spent years on the inside of data workflows. Now I build the reporting and pipelines that make them actually reliable.",
-  "status": "Open to Data Analyst & Analytics Engineer roles",
+  "status": "Open to analyst & analytics engineering roles",
   "avatar_style": "auto",
   "game_title": "QUERY RUN",
   "game_caption": "the ship flies my real contribution grid and collects every busy day",
@@ -68,7 +68,7 @@
   "about": [
     "**Data Analyst** with an ops background and an engineering mindset. I started in aeronautical engineering, spent almost three years in operations at **Amazon** and **Accenture** (identity verification, SLA tracking, case management, quality auditing), then completed an **M.S. in Data Science** at Pace University (GPA 3.79).",
     "I work in **SQL, Python, Power BI and Excel (Power Query, Power Pivot, DAX)**, and I'm in a 7-month **Data Engineering** bootcamp (dbt, Airflow, ETL), because knowing how data gets built makes me a better analyst. Most recently I volunteered at **Village Book Builders**, where I built a **Looker Studio** dashboard and automated weekly reporting with **Google Apps Script**.",
-    "**Open to Data Analyst and Analytics Engineer roles.** Available immediately, full-time, authorized to work in the US (OPT-STEM)."
+    "Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles. Available immediately, full-time, authorized to work in the US (OPT-STEM)."
   ],
   "contact": [
     {
@@ -297,35 +297,43 @@
       "items": [
         {
           "name": "SQL",
-          "level": "advanced"
+          "level": "advanced",
+          "glyph": "db"
         },
         {
           "name": "T-SQL",
-          "level": "advanced"
+          "level": "advanced",
+          "glyph": "code"
         },
         {
           "name": "Python",
-          "level": "advanced"
+          "level": "advanced",
+          "icon": "python"
         },
         {
           "name": "Sheets & Apps Script",
-          "level": "advanced"
+          "level": "advanced",
+          "icon": "googlesheets"
         },
         {
           "name": "Pandas",
-          "level": "intermediate"
+          "level": "intermediate",
+          "icon": "pandas"
         },
         {
           "name": "NumPy",
-          "level": "intermediate"
+          "level": "intermediate",
+          "icon": "numpy"
         },
         {
           "name": "MySQL",
-          "level": "intermediate"
+          "level": "intermediate",
+          "icon": "mysql"
         },
         {
           "name": "PostgreSQL",
-          "level": "intermediate"
+          "level": "intermediate",
+          "icon": "postgresql"
         }
       ]
     },
@@ -336,23 +344,28 @@
       "items": [
         {
           "name": "Power BI",
-          "level": "advanced"
+          "level": "advanced",
+          "glyph": "bars"
         },
         {
           "name": "Excel",
-          "level": "advanced"
+          "level": "advanced",
+          "glyph": "grid"
         },
         {
           "name": "Amazon QuickSight",
-          "level": "intermediate"
+          "level": "intermediate",
+          "icon": "amazonwebservices"
         },
         {
           "name": "Salesforce",
-          "level": "intermediate"
+          "level": "intermediate",
+          "icon": "salesforce"
         },
         {
           "name": "Tableau",
-          "level": "learning"
+          "level": "learning",
+          "icon": "tableau"
         }
       ]
     },
@@ -363,31 +376,38 @@
       "items": [
         {
           "name": "ETL",
-          "level": "advanced"
+          "level": "advanced",
+          "glyph": "flow"
         },
         {
           "name": "Data cleaning & validation",
-          "level": "advanced"
+          "level": "advanced",
+          "glyph": "check"
         },
         {
           "name": "Data modeling",
-          "level": "intermediate"
+          "level": "intermediate",
+          "glyph": "schema"
         },
         {
           "name": "Databricks",
-          "level": "intermediate"
+          "level": "intermediate",
+          "icon": "databricks"
         },
         {
           "name": "Git",
-          "level": "intermediate"
+          "level": "intermediate",
+          "icon": "git"
         },
         {
           "name": "AWS S3",
-          "level": "learning"
+          "level": "learning",
+          "icon": "amazons3"
         },
         {
           "name": "PySpark",
-          "level": "learning"
+          "level": "learning",
+          "icon": "apachespark"
         }
       ]
     },
@@ -396,17 +416,50 @@
       "pixel": "gear",
       "color": "grey",
       "items": [
-        "DAX",
-        "Power Query",
-        "Power Pivot",
-        "Looker Studio",
-        "Snowflake",
-        "dbt",
-        "Azure Blob",
-        "Jira",
-        "Monday.com",
-        "ChatGPT",
-        "Claude"
+        {
+          "name": "DAX",
+          "glyph": "sigma"
+        },
+        {
+          "name": "Power Query",
+          "glyph": "funnel"
+        },
+        {
+          "name": "Power Pivot",
+          "glyph": "pivot"
+        },
+        {
+          "name": "Looker Studio",
+          "icon": "looker"
+        },
+        {
+          "name": "Snowflake",
+          "icon": "snowflake"
+        },
+        {
+          "name": "dbt",
+          "icon": "dbt"
+        },
+        {
+          "name": "Azure Blob",
+          "glyph": "cloud"
+        },
+        {
+          "name": "Jira",
+          "icon": "jira"
+        },
+        {
+          "name": "Monday.com",
+          "glyph": "board"
+        },
+        {
+          "name": "ChatGPT",
+          "icon": "openai"
+        },
+        {
+          "name": "Claude",
+          "icon": "claude"
+        }
       ]
     }
   ],
@@ -467,8 +520,8 @@
       ]
     }
   ],
-  "footer": "Open to Data Analyst and Analytics Engineer roles · available immediately",
+  "footer": "Open to analyst and analytics engineering roles · available immediately",
   "show_views": true,
   "now": "Data Engineering bootcamp · dbt, Airflow · finishing Nov 2026",
-  "about_short": "**Data Analyst** with an ops background and an engineering mindset: aeronautical engineering, then operations at **Amazon** and **Accenture**, then an **M.S. in Data Science** (Pace, GPA 3.79). I build reporting in **SQL, Python, Power BI and Excel**, and pipelines with **dbt, Snowflake and Airflow**. Open to **Data Analyst** and **Analytics Engineer** roles, available immediately."
+  "about_short": "**Data Analyst** with an ops background and an engineering mindset: aeronautical engineering, then operations at **Amazon** and **Accenture**, then an **M.S. in Data Science** (Pace, GPA 3.79). I build reporting in **SQL, Python, Power BI and Excel**, and pipelines with **dbt, Snowflake and Airflow**. Open to **Data Analyst**, **Business Analyst**, **BI Analyst**, **Operations Analyst** and **Analytics Engineer** roles, available immediately."
 }

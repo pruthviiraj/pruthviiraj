@@ -44,7 +44,8 @@ def model(d, c):
         items = []
         for it in g["items"]:
             it = it if isinstance(it, dict) else {"name": it}
-            items.append({"name": it["name"], "lvl": LEVELS.get((it.get("level") or "").lower(), 0)})
+            items.append({"name": it["name"], "lvl": LEVELS.get((it.get("level") or "").lower(), 0),
+                          "icon": it.get("icon"), "glyph": it.get("glyph")})
         inv.append({**g, "items": items})
     days = x["days"]
     by_weekday = [0] * 7
