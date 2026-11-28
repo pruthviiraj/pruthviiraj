@@ -5,7 +5,7 @@ activity heatmap in the hero, which a live build (the daily workflow) draws from
 Sizes are set for how GitHub shows the cards: a 1200-wide card is drawn at roughly 70% in the README
 column, so body text is 17-20 units (about 12-14px on screen) and nothing is smaller than 13.5.
 Every full-width card uses the same 48-unit padding and eyebrow baseline, so text lines up down the page.
-Blocks: hero (name, roles, core stack, live heatmap), buttons, about, toolkit, projects, career,
+Blocks: hero (name, roles, core stack, live heatmap), buttons, about, projects, career, toolkit,
 certifications, footer."""
 import re
 
@@ -395,12 +395,25 @@ def missions_head(m):
     return s.render()
 
 
+TAG_H, TAG_FS = 28, 14
+
+
+def tag(s, text, x, y):
+    w = tw(SANS_MD, text, TAG_FS) + 24
+    s.add(rect(x, y, w, TAG_H, TAG_H / 2, C["card2"], C["border2"], 1))
+    s.add(s.t(SANS_MD, text, x + 12, y + TAG_H / 2 + TAG_FS * 0.36, TAG_FS, C["t2"]))
+    return w
+
+
 def mission(mi, i):
-    H = 128
-    s = Svg(W, H, f'{mi["title"]}: {mi.get("summary", "")}')
+    """A project row: number, lead-tool tile, title, what it shows, the tools as tags, and the headline
+    number (which rolls up as the row appears) with its category."""
+    H = 156
+    s = Svg(W, H, f'{mi["title"]}: {mi.get("summary", "")} Built with {", ".join(mi.get("stack") or [])}.')
     card(s, W, H, 16)
-    s.add(f'<g style="animation:rise .6s {0.1 + 0.1 * i:.2f}s ease-out backwards">')
-    s.add(s.t(MONO, f"{i:02d}", P, 72, 18, C["t3"]))
+    d = 0.1 + 0.1 * i
+    s.add(f'<g style="animation:rise .6s {d:.2f}s ease-out backwards">')
+    s.add(s.t(MONO, f"{i:02d}", P, H / 2 + 6, 18, C["t3"]))
     lead = (mi.get("stack") or ["SQL"])[0]
     col = brand(lead)
     tx, ts = 96, 58
@@ -408,17 +421,24 @@ def mission(mi, i):
     s.add(rect(tx + 0.6, (H - ts) / 2 + 0.6, ts - 1.2, ts - 1.2, 13.4, "none", col, 1.2, ' stroke-opacity=".5"'))
     s.add(mark(lead, tx + (ts - 28) / 2, (H - 28) / 2, 28, col))
     x = tx + ts + 26
-    s.add(s.t(SANS_SB, truncate(SANS_SB, mi["title"], 24, 640, -0.3), x, 58, 24, C["t1"], tracking=-0.3))
-    s.add(s.t(SANS, truncate(SANS, mi.get("metric_label") or mi.get("summary", ""), 18, 640), x, 90, 18, C["t2"]))
+    s.add(s.t(SANS_SB, truncate(SANS_SB, mi["title"], 24, 640, -0.3), x, 54, 24, C["t1"], tracking=-0.3))
+    s.add(s.t(SANS, truncate(SANS, mi.get("metric_label") or mi.get("summary", ""), 18, 640), x, 86, 18, C["t2"]))
+    tx_ = x
+    for t in mi.get("stack") or []:
+        w = tw(SANS_MD, t, TAG_FS) + 24
+        if tx_ + w > x + 660:
+            break
+        tx_ += tag(s, t, tx_, 104) + 8
+    s.add("</g>")
     met = mi.get("metric", "")
     rx = W - P
     ms = fit(SANS_SB, met, 36, 220, -0.02)
-    s.add(s.t(SANS_SB, met, rx, 64, ms, C["cyan"], anchor="end", tracking=-0.6))
+    mw = sum(tw(SANS_SB, ch, ms) - 0.6 for ch in met)
+    odometer(s, SANS_SB, met, rx - mw, 76, ms, C["cyan"], delay=d + 0.25, ident=f"m{i}", tracking=-0.6)
     sub = mi.get("category", "")
     if mi["status"] == "in progress":
-        s.add(pulse(rx - tw(SANS, sub, 15) - 13, 89, 4, C["yellow"], 2.4))
-    s.add(s.t(SANS, sub, rx, 94, 15, C["t3"], anchor="end"))
-    s.add("</g>")
+        s.add(pulse(rx - tw(SANS, sub, 15) - 13, 101, 4, C["yellow"], 2.4))
+    s.add(f'<g style="animation:rise .6s {d:.2f}s ease-out backwards">{s.t(SANS, sub, rx, 106, 15, C["t3"], anchor="end")}</g>')
     return s.render()
 
 
@@ -494,6 +514,9 @@ def legend(s, x1, y):
 
 # ------------------------------------------------------------------ career
 
+RIDE = 2.2          # seconds for the career line to draw and the dot to ride it
+
+
 def career(m):
     stages = list(reversed(m.campaign))
     H = 380
@@ -508,10 +531,15 @@ def career(m):
     L = x1 - x0
     s.add(line(x0, y0, x1, y0, C["border2"], 2.2))
     s.add(f'<line x1="{x0:.0f}" y1="{y0}" x2="{x1:.0f}" y2="{y0}" stroke="{C["cyan"]}" stroke-width="2.2" '
-          f'stroke-opacity=".7" stroke-dasharray="{L:.0f}" style="--L:{L:.0f};animation:draw 1.8s .2s ease-out backwards"/>')
+          f'stroke-opacity=".7" stroke-dasharray="{L:.0f}" style="--L:{L:.0f};animation:draw {RIDE}s .2s linear backwards"/>')
+    s.css.append(f"@keyframes ride{{0%{{opacity:1;transform:translateX(0)}}88%{{opacity:1}}"
+                 f"100%{{opacity:0;transform:translateX({L:.0f}px)}}}}")
+    s.add(f'<g opacity="0" style="animation:ride {RIDE}s .2s linear">'
+          f'<circle cx="{x0:.0f}" cy="{y0}" r="11" fill="{C["cyan"]}" fill-opacity=".22"/>'
+          f'<circle cx="{x0:.0f}" cy="{y0}" r="5" fill="#CFFAFE"/></g>')
     for k, st in enumerate(stages):
         cx = P + colw * (k + 0.5)
-        d = 0.25 + 0.25 * k
+        d = max(0.1, 0.2 + RIDE * k / max(1, n - 1) - 0.12)    # each stop appears as the dot reaches it
         live = st["status"] == "in progress"
         col = C["yellow"] if live else C["cyan"]
         s.add(f'<g style="animation:rise .6s {d:.2f}s ease-out backwards">')
@@ -553,13 +581,14 @@ def cert(a, i, n):
 
 
 def footer(m):
-    H = 132
+    H = 160
     s = Svg(W, H, "Thanks for visiting")
     card(s, W, H, 18)
     eyebrow(s, W / 2, 56, "thanks for visiting", anchor="middle")
     end = W / 2 + eyebrow_w("thanks for visiting") / 2 + 6
     s.add(rect(end, 43, 9, 16, 1, C["cyan"], extra=' style="animation:blink 1.1s steps(1) infinite"'))
     s.add(s.t(SANS, m.c.get("footer", ""), W / 2, 96, 19, C["t2"], anchor="middle"))
+    eyebrow(s, W / 2, 132, f"updated {m.updated:%b} {m.updated.day}, {m.updated.year}", C["t3"], anchor="middle", size=13.5)
     return s.render()
 
 
@@ -590,9 +619,9 @@ def build(d, c):
         f'<a href="{esc(it["url"])}">{img(f"btn-{i}", it["label"], h)}</a>' for i, it in enumerate(m.contact)), "</p>", ""]
     md += buttons
     about_alt = " ".join(plain(p) for p in about_paragraphs(c))
-    md += [img("about", about_alt), "", img("toolkit", "Toolkit"), "", img("missions", "Featured work"), ""]
+    md += [img("about", about_alt), "", img("missions", "Featured work"), ""]
     md += [f'<a href="{esc(mi["url"])}">{img(f"mission-{i}", mi["title"])}</a>' for i, mi in enumerate(m.missions, 1)]
-    md += ["", img("career", "Career"), ""]
+    md += ["", img("career", "Career"), "", img("toolkit", "Toolkit"), ""]
     if m.achievements:
         wattr = f'width="{100 / len(m.achievements):.3f}%"'
         md.append("<p>" + "".join(f'<a href="{esc(a["url"])}">{img(f"cert-{i}", a["title"], wattr)}</a>'
