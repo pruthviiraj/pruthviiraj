@@ -5,12 +5,12 @@ activity heatmap in the hero, which a live build (the daily workflow) draws from
 Sizes are set for how GitHub shows the cards: a 1200-wide card is drawn at roughly 70% in the README
 column, so body text is 17-20 units (about 12-14px on screen) and nothing is smaller than 13.5.
 Every full-width card uses the same 48-unit padding and eyebrow baseline, so text lines up down the page.
-Blocks: hero (name, roles, core stack, live heatmap, scoreboard), buttons, about, toolkit, projects,
-career, certifications, footer."""
+Blocks: hero (name, roles, core stack, live heatmap), buttons, about, toolkit, projects, career,
+certifications, footer."""
 import re
 
 from content import model
-from core import PULSE_CSS, Svg, arrow, esc, fit, icon, line, pulse, rect, truncate, tw, wrap
+from core import PULSE_CSS, Svg, esc, fit, icon, line, pulse, rect, truncate, tw, wrap
 from designs.minimal import glyph, odometer, tool, tuned
 
 NAME = "showcase"
@@ -138,73 +138,13 @@ def typing(s, roles, x, y, fs):
           f'values="{";".join(f"{v:.1f}" for v in caret_x)}"/></rect>')
 
 
-def viz(s, v, cx, cy, delay, ident):
-    """Small chart beside a scoreboard number: a ring (share of a whole), before/after bars, or a dot grid."""
-    if not v:
-        return
-    if "ring" in v:
-        r, sw = 25, 6
-        col = C.get(v.get("color", "cyan"), C["cyan"])
-        L = 2 * 3.14159265 * r
-        off = L * (1 - v["ring"])
-        s.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{C["border2"]}" stroke-width="{sw}"/>')
-        s.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round" '
-              f'stroke-dasharray="{L:.1f}" stroke-dashoffset="{off:.1f}" transform="rotate(-90 {cx} {cy})" '
-              f'style="--L:{L:.1f};animation:draw 1.6s {delay:.2f}s cubic-bezier(.2,.75,.15,1) backwards"/>')
-    elif "bars" in v:
-        bw, gap, hmax = 16, 10, 50
-        x0 = cx - bw - gap / 2
-        base = cy + hmax / 2
-        for k, f in enumerate(v["bars"]):
-            h = hmax * f
-            col = C["t3"] if k == 0 else C["cyan"]
-            x = x0 + k * (bw + gap)
-            s.add(f'<rect x="{x:.1f}" y="{base - h:.1f}" width="{bw}" height="{h:.1f}" rx="3" fill="{col}" '
-                  f'fill-opacity="{".45" if k == 0 else "1"}" style="transform-origin:{x + bw / 2:.0f}px {base:.0f}px;'
-                  f'transform-box:view-box;animation:grow .9s {delay + k * 0.2:.2f}s cubic-bezier(.2,.8,.2,1) backwards"/>')
-    elif "dots" in v:
-        n, cols, step, r = v["dots"], 5, 11, 3.6
-        rows = -(-n // cols)
-        x0, y0 = cx - (cols - 1) * step / 2, cy - (rows - 1) * step / 2
-        for k in range(n):
-            x, y = x0 + (k % cols) * step, y0 + (k // cols) * step
-            s.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{C["cyan"]}" style="transform-origin:{x:.1f}px '
-                  f'{y:.1f}px;transform-box:view-box;animation:pop .4s {delay + k * 0.035:.2f}s ease-out backwards"/>')
-
-
-def scoreboard(s, impact, y0):
-    th, gap = 176, 16
-    n = len(impact)
-    w = (W - 2 * P - gap * (n - 1)) / n
-    for i, it in enumerate(impact):
-        x = P + i * (w + gap)
-        acc = C.get(it.get("accent", "cyan"), C["cyan"])
-        hi = it.get("accent") is not None
-        s.add(rect(x, y0, w, th, 14, C["card2"], C["border2"], 1))
-        if hi:
-            s.add(rect(x, y0, w, th, 14, acc, extra=' fill-opacity=".05"'))
-            s.add(rect(x + 0.6, y0 + 0.6, w - 1.2, th - 1.2, 13.4, "none", acc, 1.2, ' stroke-opacity=".45"'))
-        s.add(line(x + 14, y0 + 0.75, x + w - 14, y0 + 0.75, acc, 1.6, 0.8 if hi else 0.55))
-        eyebrow(s, x + 24, y0 + 40, it.get("source", ""), acc if hi else C["t3"], size=13.5)
-        end = odometer(s, SANS_SB, it["value"], x + 24, y0 + 98, 44, C["t1"], delay=0.5 + i * 0.15, ident=f"h{i}",
-                       tracking=-1.6)
-        if it.get("suffix"):
-            s.add(s.t(SANS_MD, it["suffix"], end + 8, y0 + 98, 20, C["t3"]))
-        for j, ln in enumerate(wrap(SANS, it["label"], 16.5, w - 48, 2)):
-            s.add(s.t(SANS, ln, x + 24, y0 + 132 + j * 22, 16.5, C["t2"]))
-        viz(s, it.get("viz"), x + w - 52, y0 + 74, 0.6 + i * 0.15, f"v{i}")
-    return y0 + th
-
-
 def hero(m, live=False):
     """Name, typing roles, tagline and core stack; with live data the flat activity heatmap sits
-    under them (where the 3D grid used to be); then the career scoreboard."""
-    impact = m.c.get("impact") or []
+    under them, where the 3D grid used to be."""
     core = m.c.get("core_stack") or []
     y_core = 282
     y_hm = 392                         # heatmap block header
-    ty0 = (y_hm + 266) if live else (y_core + CHIP_H + 44)
-    H = (ty0 + 176 + P) if impact else (ty0 + 8)
+    H = (y_hm + 50 + HM_ROWS * 20 - 4 + 40 + 44) if live else (y_core + CHIP_H + P)
     desc = m.tagline
     if live:
         desc += (f" Last 12 months: {m.total:,} contributions, {m.active} active days, "
@@ -239,9 +179,6 @@ def hero(m, live=False):
                + (f"  ·  most active on {bd}s" if bd else ""))
         s.add(s.t(SANS, cap, P, gb + 40, 17, C["t2"]))
         legend(s, W - P, gb + 40)
-
-    if impact:
-        scoreboard(s, impact, ty0)
     return s.render()
 
 
@@ -266,52 +203,89 @@ def button(item, primary):
 
 # ------------------------------------------------------------------ about
 
+MARK = re.compile(r"(\*\*|==)")
+
+
+def plain(md):
+    return MARK.sub("", md)
+
+
 def runs_of(md):
-    """'plain **bold**, plain' -> [(word, bold, glued_to_previous), ...]"""
-    out, prev_ws = [], True
-    for k, part in enumerate(re.split(r"\*\*", md)):
+    """'plain **bold**, ==highlight== plain' -> [(word, style, glued_to_previous), ...], style 'n', 'b' or 'h'."""
+    out, prev_ws, bold, hl = [], True, False, False
+    for part in MARK.split(md):
+        if part == "**":
+            bold = not bold
+            continue
+        if part == "==":
+            hl = not hl
+            continue
         if not part:
             continue
-        words = part.split()
-        for j, w in enumerate(words):
+        style = "h" if hl else ("b" if bold else "n")
+        for j, w in enumerate(part.split()):
             glued = j == 0 and bool(out) and not (part[0].isspace() or prev_ws)
-            out.append((w, k % 2 == 1, glued))
+            out.append((w, style, glued))
         prev_ws = part[-1].isspace()
     return out
 
 
+FONT_OF = {"n": SANS, "b": SANS_SB, "h": SANS_SB}
+FILL_OF = {"n": "t2", "b": "t1", "h": "yellow"}
+
+
 def rich(s, words, x, y, size, max_w, lh, delay):
-    """Word-wrapped paragraph; bold words are white and semibold. Each line is a single <text> with
+    """Word-wrapped paragraph. Bold words are white and semibold; highlighted words are yellow on a
+    soft marker that swipes in once and then gently breathes. Each line is a single <text> with
     tspans, so the browser does the spacing. Returns the next baseline."""
     sp = tw(SANS, " ", size)
     lines, cur, cw = [], [], 0.0
-    for w, b, glued in words:
-        ww = tw(SANS_SB if b else SANS, w, size)
+    for w, st, glued in words:
+        ww = tw(FONT_OF[st], w, size)
         gap = 0 if (glued or not cur) else sp
         if cur and not glued and cw + gap + ww > max_w:
             lines.append(cur)
             cur, cw, gap = [], 0.0, 0
-        cur.append((w, b, glued))
+        cur.append((w, st, glued))
         cw += gap + ww
     if cur:
         lines.append(cur)
     for j, ln in enumerate(lines):
-        spans, run, run_b = [], "", None
-        for i, (w, b, glued) in enumerate(ln):
+        spans, run, run_st = [], "", None
+        for i, (w, st, glued) in enumerate(ln):
             piece = ("" if (i == 0 or glued) else " ") + w
-            if run_b is None or b == run_b:
-                run, run_b = run + piece, b
+            if run_st is None or st == run_st:
+                run, run_st = run + piece, st
             else:
-                spans.append((run, run_b))
-                run, run_b = piece, b
-        spans.append((run, run_b))
-        body = ""
-        for text, b in spans:
-            key = SANS_SB if b else SANS
+                spans.append((run, run_st))
+                run, run_st = piece, st
+        spans.append((run, run_st))
+        by = y + j * lh
+        d = delay + j * 0.08
+        body, xx, marks = "", x, []
+        for text, st in spans:
+            key = FONT_OF[st]
             s.used.setdefault(key, set()).update(text)
-            body += f'<tspan class="f-{key}" fill="{C["t1"] if b else C["t2"]}">{esc(text)}</tspan>'
-        s.add(f'<g style="animation:rise .6s {delay + j * 0.08:.2f}s ease-out backwards">'
-              f'<text x="{x}" y="{y + j * lh:.1f}" font-size="{size}" xml:space="preserve">{body}</text></g>')
+            body += f'<tspan class="f-{key}" fill="{C[FILL_OF[st]]}">{esc(text)}</tspan>'
+            w_ = tw(key, text, size)
+            if st == "h":
+                lead = len(text) - len(text.lstrip(" "))
+                x0 = xx + tw(key, " ", size) * lead
+                marks.append((x0, xx + w_))
+            xx += w_
+        for x0, x1 in marks:
+            mx, mw = x0 - 4, x1 - x0 + 6
+            s.add(f'<rect x="{mx:.1f}" y="{by - size * 0.86:.1f}" width="{mw:.1f}" height="{size * 1.2:.1f}" rx="7" '
+                  f'fill="{C["yellow"]}" fill-opacity=".16" style="transform-box:fill-box;transform-origin:left center;'
+                  f'animation:swipe .7s {d + 0.55:.2f}s cubic-bezier(.2,.8,.2,1) backwards,'
+                  f'breathe 3.2s {d + 1.4:.2f}s ease-in-out infinite"/>')
+            s.add(f'<rect x="{mx:.1f}" y="{by + size * 0.34 - 1:.1f}" width="{mw:.1f}" height="2" rx="1" '
+                  f'fill="{C["yellow"]}" fill-opacity=".7" style="transform-box:fill-box;transform-origin:left center;'
+                  f'animation:swipe .7s {d + 0.55:.2f}s cubic-bezier(.2,.8,.2,1) backwards"/>')
+        s.add(f'<g style="animation:rise .6s {d:.2f}s ease-out backwards">'
+              f'<text x="{x}" y="{by:.1f}" font-size="{size}" xml:space="preserve">{body}</text></g>')
+    if any(st == "h" for ln in lines for _, st, _ in ln):
+        s.css.append("@keyframes swipe{from{transform:scaleX(0)}}@keyframes breathe{50%{fill-opacity:.3}}")
     return y + len(lines) * lh
 
 
@@ -358,8 +332,8 @@ def about(m):
         rows.append((r, x, ry))
         x += w + 12
     H = (ry + PILL_H + P - 6) if roles else sep + 20
-    plain = " ".join(re.sub(r"\*\*", "", p) for p in paras)
-    s = Svg(W, H, "About", plain + (" Open to " + ", ".join(roles) + " roles. Available now." if roles else ""))
+    text = " ".join(plain(p) for p in paras)
+    s = Svg(W, H, "About", text + (" Open to " + ", ".join(roles) + " roles. Available now." if roles else ""))
     card(s, W, H)
     eyebrow(s, P, EY, "About")
     right = "available now"
@@ -437,14 +411,13 @@ def mission(mi, i):
     s.add(s.t(SANS_SB, truncate(SANS_SB, mi["title"], 24, 640, -0.3), x, 58, 24, C["t1"], tracking=-0.3))
     s.add(s.t(SANS, truncate(SANS, mi.get("metric_label") or mi.get("summary", ""), 18, 640), x, 90, 18, C["t2"]))
     met = mi.get("metric", "")
-    rx = W - 100
+    rx = W - P
     ms = fit(SANS_SB, met, 36, 220, -0.02)
     s.add(s.t(SANS_SB, met, rx, 64, ms, C["cyan"], anchor="end", tracking=-0.6))
     sub = mi.get("category", "")
     if mi["status"] == "in progress":
         s.add(pulse(rx - tw(SANS, sub, 15) - 13, 89, 4, C["yellow"], 2.4))
     s.add(s.t(SANS, sub, rx, 94, 15, C["t3"], anchor="end"))
-    s.add(arrow(W - 58, H / 2, 13, C["t3"], 2))
     s.add("</g>")
     return s.render()
 
@@ -574,8 +547,7 @@ def cert(a, i, n):
     for j, ln in enumerate(wrap(SANS_SB, a["title"], 21, w - 2 * pad, 2)):
         s.add(s.t(SANS_SB, ln, pad, 92 + j * 27, 21, C["t1"], tracking=-0.3))
     s.add(s.t(SANS, a["issuer"], pad, H - 30, 16, C["t2"]))
-    eyebrow(s, w - pad - 20, H - 30, "verify", C["cyan"], anchor="end", size=14)
-    s.add(arrow(w - pad - 5, H - 35, 9, C["cyan"], 1.8))
+    eyebrow(s, w - pad, H - 30, "verify", C["cyan"], anchor="end", size=14)
     s.add("</g>")
     return s.render()
 
@@ -617,7 +589,7 @@ def build(d, c):
     buttons = ['<p align="center">', "  " + "&nbsp;\n  ".join(
         f'<a href="{esc(it["url"])}">{img(f"btn-{i}", it["label"], h)}</a>' for i, it in enumerate(m.contact)), "</p>", ""]
     md += buttons
-    about_alt = " ".join(re.sub(r"\*\*", "", p) for p in about_paragraphs(c))
+    about_alt = " ".join(plain(p) for p in about_paragraphs(c))
     md += [img("about", about_alt), "", img("toolkit", "Toolkit"), "", img("missions", "Featured work"), ""]
     md += [f'<a href="{esc(mi["url"])}">{img(f"mission-{i}", mi["title"])}</a>' for i, mi in enumerate(m.missions, 1)]
     md += ["", img("career", "Career"), ""]
