@@ -3,13 +3,6 @@
 
 <img src="./assets/cards/hero.svg" alt="Pruthvi Raj Pudi, Data Analyst · Analytics Engineer" width="100%">
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/pruthvirajpudi/"><img src="./assets/cards/btn-0.svg" alt="LinkedIn" height="44"></a>&nbsp;
-  <a href="https://pruthvirajpudi.com"><img src="./assets/cards/btn-1.svg" alt="Portfolio" height="44"></a>&nbsp;
-  <a href="mailto:pruthvirajpudi@gmail.com"><img src="./assets/cards/btn-2.svg" alt="Email" height="44"></a>&nbsp;
-  <a href="https://drive.google.com/file/d/1ddtBSydSnBSY5J0S1imE7lCA2Pk70Cj4/view?usp=sharing"><img src="./assets/cards/btn-3.svg" alt="Resume" height="44"></a>
-</p>
-
 <img src="./assets/cards/about.svg" alt="My path&#x27;s a bit unusual. I started in aeronautical engineering, spent a few years in operations at Amazon and Accenture, then did my M.S. in Data Science at Pace with a 3.79 GPA. Ops is where I learned where data breaks and why reports lie. Now I build the reporting and pipelines that make data workflows actually reliable: SQL, Python, Power BI and Excel day to day, and dbt, Snowflake and Airflow on the pipeline side." width="100%">
 
 <img src="./assets/cards/missions.svg" alt="Featured work" width="100%">
